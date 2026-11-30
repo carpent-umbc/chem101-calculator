@@ -180,7 +180,7 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
-      margin: 14px 0 6px 0;
+      margin: 16px 0 8px 0;
     }
 
     .field-row {
@@ -313,7 +313,7 @@
       border-radius: 8px;
       padding: 10px 14px;
       background: #fafbfc;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     details.panel-details summary {
@@ -346,7 +346,7 @@
       padding: 8px 12px;
       font-size: 0.83rem;
       color: #334155;
-      margin-bottom: 12px;
+      margin: 10px 0;
       border-radius: 0 6px 6px 0;
     }
 
@@ -625,54 +625,14 @@
   </div>
 
   <div class="grid">
-    <!-- LEFT COLUMN: THREE CONCISE INPUT SECTIONS -->
+    <!-- LEFT COLUMN: INPUT SECTIONS -->
     <div>
-      <!-- SECTION 1: ENTER YOUR BLACKBOARD GRADES -->
-      <section class="card" aria-labelledby="sec1-heading">
+      <!-- SECTION 1: EXAM SCORES & SURVEY BONUSES -->
+      <section class="card" aria-labelledby="sec-exams-heading">
         <div class="card-header">
-          <h2 id="sec1-heading">1. Enter your Blackboard grades</h2>
+          <h2 id="sec-exams-heading">1. Exam Scores</h2>
         </div>
-        <p class="section-intro">Enter all eight current grades from your Blackboard gradebook to calculate your projection.</p>
-
-        <div class="sub-group-title">Current Coursework Grades</div>
-
-        <div class="field-row">
-          <div>
-            <label class="field-label" for="mod1_19">Module 1–19 Completion Avg</label>
-            <span class="field-help" id="help-mod1_19">Listed as Module Completion Average in your Blackboard grades (0–100).</span>
-            <div class="field-error" id="err-mod1_19" role="alert"></div>
-          </div>
-          <input type="number" id="mod1_19" inputmode="decimal" step="0.01" placeholder="e.g., 92.5" aria-describedby="help-mod1_19 err-mod1_19" oninput="handleInputChange('mod1_19')" />
-        </div>
-
-        <div class="field-row">
-          <div>
-            <label class="field-label" for="cp1_7">Unit 1–7 Checkpoint Avg</label>
-            <span class="field-help" id="help-cp1_7">Listed as Unit Checkpoint Average in your Blackboard Grades (0–100).</span>
-            <div class="field-error" id="err-cp1_7" role="alert"></div>
-          </div>
-          <input type="number" id="cp1_7" inputmode="decimal" step="0.01" placeholder="e.g., 81.0" aria-describedby="help-cp1_7 err-cp1_7" oninput="handleInputChange('cp1_7')" />
-        </div>
-
-        <div class="field-row">
-          <div>
-            <label class="field-label" for="uc1_6">Unit 1–6 Completion Avg</label>
-            <span class="field-help" id="help-uc1_6">Listed as Unit Completion in your Blackboard Grades (0–100).</span>
-            <div class="field-error" id="err-uc1_6" role="alert"></div>
-          </div>
-          <input type="number" id="uc1_6" inputmode="decimal" step="0.01" placeholder="e.g., 90.0" aria-describedby="help-uc1_6 err-uc1_6" oninput="handleInputChange('uc1_6')" />
-        </div>
-
-        <div class="field-row">
-          <div>
-            <label class="field-label" for="discussion">Discussion</label>
-            <span class="field-help" id="help-discussion">Most up to date grade in your Discussion Blackboard gradebook (0–100).</span>
-            <div class="field-error" id="err-discussion" role="alert"></div>
-          </div>
-          <input type="number" id="discussion" inputmode="decimal" step="0.01" placeholder="e.g., 85.0" aria-describedby="help-discussion err-discussion" oninput="handleInputChange('discussion')" />
-        </div>
-
-        <div class="sub-group-title">Regular Exams (Bonus-Inclusive) &amp; Raw Exam Average</div>
+        <p class="section-intro">Enter your regular exam scores and Raw Exam Average from your Blackboard gradebook.</p>
 
         <div class="field-row">
           <div>
@@ -710,100 +670,66 @@
           <input type="number" id="rawExamAvg" inputmode="decimal" step="0.01" placeholder="e.g., 78.67" aria-describedby="help-rawExamAvg err-rawExamAvg" oninput="handleInputChange('rawExamAvg')" />
         </div>
 
-        <details class="panel-details">
-          <summary>Where to find these grades</summary>
-          <div class="details-body">
-            <ul>
-              <li><strong>Module 1–19 Completion Avg:</strong> Listed as Module Completion Average in your Blackboard grades.</li>
-              <li><strong>Unit 1–7 Checkpoint Avg:</strong> Listed as Unit Checkpoint Average in your Blackboard Grades.</li>
-              <li><strong>Unit 1–6 Completion Avg:</strong> Listed as Unit Completion in your Blackboard Grades.</li>
-              <li><strong>Discussion:</strong> The most up to date grade is in your Discussion Blackboard gradebook.</li>
-              <li><strong>Exam 1, Exam 2, Exam 3:</strong> Your posted exam columns (which include any exam bonus points). The maximum score is 100%.</li>
-              <li><strong>Raw Exam Average:</strong> Listed as Raw Exam Average in your Blackboard grades.</li>
-            </ul>
-          </div>
-        </details>
-      </section>
-
-      <!-- SECTION 2: REVIEW ESTIMATES FOR REMAINING COURSEWORK -->
-      <section class="card" aria-labelledby="sec2-heading">
-        <div class="card-header">
-          <h2 id="sec2-heading">2. Review estimates for remaining coursework</h2>
-        </div>
-        <p class="section-intro">Upcoming coursework is estimated using your entered category averages. Review or change these estimates.</p>
-
-        <details class="panel-details" id="upcomingDetails">
-          <summary>Review or override 5 upcoming assignments</summary>
-          <div class="details-body">
-            <div class="field-row">
-              <div>
-                <label class="field-label" for="mod20">Module 20 Completion</label>
-                <span class="field-help" id="help-mod20">Leave blank to use Module 1–19 Completion Avg.</span>
-                <div><span class="status-pill wait" id="status-mod20">Waiting for Module 1–19 Avg</span></div>
-                <button type="button" class="btn-restore" id="restore-mod20" style="display:none;" onclick="restoreEstimate('mod20')">Restore automatic estimate</button>
-                <div class="field-error" id="err-mod20" role="alert"></div>
-              </div>
-              <input type="number" id="mod20" inputmode="decimal" step="0.01" aria-describedby="help-mod20 status-mod20 err-mod20" oninput="handleInputChange('mod20')" />
-            </div>
-
-            <div class="field-row">
-              <div>
-                <label class="field-label" for="mod21">Module 21 Completion</label>
-                <span class="field-help" id="help-mod21">Leave blank to use Module 1–19 Completion Avg.</span>
-                <div><span class="status-pill wait" id="status-mod21">Waiting for Module 1–19 Avg</span></div>
-                <button type="button" class="btn-restore" id="restore-mod21" style="display:none;" onclick="restoreEstimate('mod21')">Restore automatic estimate</button>
-                <div class="field-error" id="err-mod21" role="alert"></div>
-              </div>
-              <input type="number" id="mod21" inputmode="decimal" step="0.01" aria-describedby="help-mod21 status-mod21 err-mod21" oninput="handleInputChange('mod21')" />
-            </div>
-
-            <div class="field-row">
-              <div>
-                <label class="field-label" for="cp8">Unit 8 Checkpoint</label>
-                <span class="field-help" id="help-cp8">Leave blank to use Unit 1–7 Checkpoint Avg.</span>
-                <div><span class="status-pill wait" id="status-cp8">Waiting for Unit 1–7 Avg</span></div>
-                <button type="button" class="btn-restore" id="restore-cp8" style="display:none;" onclick="restoreEstimate('cp8')">Restore automatic estimate</button>
-                <div class="field-error" id="err-cp8" role="alert"></div>
-              </div>
-              <input type="number" id="cp8" inputmode="decimal" step="0.01" aria-describedby="help-cp8 status-cp8 err-cp8" oninput="handleInputChange('cp8')" />
-            </div>
-
-            <div class="field-row">
-              <div>
-                <label class="field-label" for="uc7">Unit 7 Completion</label>
-                <span class="field-help" id="help-uc7">Leave blank to use Unit 1–6 Completion Avg.</span>
-                <div><span class="status-pill wait" id="status-uc7">Waiting for Unit 1–6 Avg</span></div>
-                <button type="button" class="btn-restore" id="restore-uc7" style="display:none;" onclick="restoreEstimate('uc7')">Restore automatic estimate</button>
-                <div class="field-error" id="err-uc7" role="alert"></div>
-              </div>
-              <input type="number" id="uc7" inputmode="decimal" step="0.01" aria-describedby="help-uc7 status-uc7 err-uc7" oninput="handleInputChange('uc7')" />
-            </div>
-
-            <div class="field-row">
-              <div>
-                <label class="field-label" for="uc8">Unit 8 Completion</label>
-                <span class="field-help" id="help-uc8">Leave blank to use Unit 1–6 Completion Avg.</span>
-                <div><span class="status-pill wait" id="status-uc8">Waiting for Unit 1–6 Avg</span></div>
-                <button type="button" class="btn-restore" id="restore-uc8" style="display:none;" onclick="restoreEstimate('uc8')">Restore automatic estimate</button>
-                <div class="field-error" id="err-uc8" role="alert"></div>
-              </div>
-              <input type="number" id="uc8" inputmode="decimal" step="0.01" aria-describedby="help-uc8 status-uc8 err-uc8" oninput="handleInputChange('uc8')" />
-            </div>
-          </div>
-        </details>
-      </section>
-
-      <!-- SECTION 3: SELECT EARNED BONUSES -->
-      <section class="card" aria-labelledby="sec3-heading">
-        <div class="card-header">
-          <h2 id="sec3-heading">3. Select earned bonuses</h2>
-        </div>
-
+        <div class="sub-group-title">Course Survey Bonuses</div>
         <div class="bonus-note">
-          <strong>Prevent double counting:</strong> Enter your <em>Unit 1–7 Checkpoint Avg</em> above <strong>before</strong> Exploration bonuses, and enter <em>Raw Exam Average</em> <strong>without</strong> exam bonus points. Only check bonuses you have earned or plan to earn.
+          <strong>Important:</strong> The survey bonus should <strong>not</strong> be added to the exam scores entered above. Check the boxes below if you completed the surveys, and the calculator will add the points directly to your overall course percentage.
+        </div>
+        <div class="bonus-list">
+          <label class="bonus-option" for="b_pre">
+            <span class="bonus-check-wrap">
+              <input type="checkbox" id="b_pre" onchange="handleInputChange('b_pre')" />
+              <span>Pre-Survey Bonus completed</span>
+            </span>
+            <span class="bonus-effect">+0.50% overall</span>
+          </label>
+          <label class="bonus-option" for="b_post">
+            <span class="bonus-check-wrap">
+              <input type="checkbox" id="b_post" onchange="handleInputChange('b_post')" />
+              <span>Post-Survey Bonus completed</span>
+            </span>
+            <span class="bonus-effect">+0.50% overall</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- SECTION 2: REAL CHEM SCORES & EXPLORATION BONUSES -->
+      <section class="card" aria-labelledby="sec-realchem-heading">
+        <div class="card-header">
+          <h2 id="sec-realchem-heading">2. REAL CHEM Scores</h2>
+        </div>
+        <p class="section-intro">Enter your current REAL CHEM averages from Blackboard and select any completed Exploration bonuses.</p>
+
+        <div class="field-row">
+          <div>
+            <label class="field-label" for="mod1_19">Module 1–19 Completion Avg</label>
+            <span class="field-help" id="help-mod1_19">Listed as Module Completion Average in your Blackboard grades (0–100).</span>
+            <div class="field-error" id="err-mod1_19" role="alert"></div>
+          </div>
+          <input type="number" id="mod1_19" inputmode="decimal" step="0.01" placeholder="e.g., 92.5" aria-describedby="help-mod1_19 err-mod1_19" oninput="handleInputChange('mod1_19')" />
         </div>
 
-        <div class="sub-group-title">REAL CHEM Explorations (95%+ required, 5 attempts, due Dec 9 at 11:59 PM)</div>
+        <div class="field-row">
+          <div>
+            <label class="field-label" for="cp1_7">Unit 1–7 Checkpoint Avg</label>
+            <span class="field-help" id="help-cp1_7">Listed as Unit Checkpoint Average in your Blackboard Grades (0–100).</span>
+            <div class="field-error" id="err-cp1_7" role="alert"></div>
+          </div>
+          <input type="number" id="cp1_7" inputmode="decimal" step="0.01" placeholder="e.g., 81.0" aria-describedby="help-cp1_7 err-cp1_7" oninput="handleInputChange('cp1_7')" />
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label class="field-label" for="uc1_7">Unit 1–7 Completion Avg</label>
+            <span class="field-help" id="help-uc1_7">Listed as Unit Completion in your Blackboard Grades (0–100).</span>
+            <div class="field-error" id="err-uc1_7" role="alert"></div>
+          </div>
+          <input type="number" id="uc1_7" inputmode="decimal" step="0.01" placeholder="e.g., 90.0" aria-describedby="help-uc1_7 err-uc1_7" oninput="handleInputChange('uc1_7')" />
+        </div>
+
+        <div class="sub-group-title">REAL CHEM Exploration Bonuses (95%+ required, 5 attempts, due Dec 9 at 11:59 PM)</div>
+        <div class="bonus-note">
+          <strong>Prevent double counting:</strong> Enter your <em>Unit 1–7 Checkpoint Avg</em> above <strong>before</strong> Exploration bonuses. Only check bonuses you have earned or plan to earn.
+        </div>
         <div class="bonus-list">
           <label class="bonus-option" for="b_u1">
             <span class="bonus-check-wrap">
@@ -835,24 +761,6 @@
           </label>
         </div>
 
-        <div class="sub-group-title">Course Survey Bonuses</div>
-        <div class="bonus-list">
-          <label class="bonus-option" for="b_pre">
-            <span class="bonus-check-wrap">
-              <input type="checkbox" id="b_pre" onchange="handleInputChange('b_pre')" />
-              <span>Pre-Survey Bonus completed</span>
-            </span>
-            <span class="bonus-effect">+0.50% overall</span>
-          </label>
-          <label class="bonus-option" for="b_post">
-            <span class="bonus-check-wrap">
-              <input type="checkbox" id="b_post" onchange="handleInputChange('b_post')" />
-              <span>Post-Survey Bonus completed</span>
-            </span>
-            <span class="bonus-effect">+0.50% overall</span>
-          </label>
-        </div>
-
         <details class="panel-details">
           <summary>Full Exploration titles &amp; bonus rules</summary>
           <div class="details-body">
@@ -863,7 +771,92 @@
               <li><strong>Unit 6:</strong> Driving Down Greenhouse Emissions</li>
               <li><strong>Unit 8:</strong> What’s Our Next Big Energy Source?</li>
             </ul>
-            <p>The <strong>Pre-Survey</strong> and <strong>Post-Survey</strong> bonuses each add <strong>+0.50%</strong> directly to your overall course grade.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- SECTION 3: DISCUSSION GRADE (STANDALONE) -->
+      <section class="card" aria-labelledby="sec-discussion-heading">
+        <div class="card-header">
+          <h2 id="sec-discussion-heading">3. Discussion Grade</h2>
+        </div>
+        <div class="field-row">
+          <div>
+            <label class="field-label" for="discussion">Discussion</label>
+            <span class="field-help" id="help-discussion">Most up-to-date grade in your Discussion Blackboard gradebook (0–100; 20% overall weight).</span>
+            <div class="field-error" id="err-discussion" role="alert"></div>
+          </div>
+          <input type="number" id="discussion" inputmode="decimal" step="0.01" placeholder="e.g., 85.0" aria-describedby="help-discussion err-discussion" oninput="handleInputChange('discussion')" />
+        </div>
+
+        <details class="panel-details">
+          <summary>Where to find all Blackboard grades</summary>
+          <div class="details-body">
+            <ul>
+              <li><strong>Exam 1, Exam 2, Exam 3:</strong> Your posted exam columns (which include any exam bonus points, excluding survey bonuses). Maximum score is 100%.</li>
+              <li><strong>Raw Exam Average:</strong> Listed as Raw Exam Average in your Blackboard grades.</li>
+              <li><strong>Module 1–19 Completion Avg:</strong> Listed as Module Completion Average in your Blackboard grades.</li>
+              <li><strong>Unit 1–7 Checkpoint Avg:</strong> Listed as Unit Checkpoint Average in your Blackboard Grades.</li>
+              <li><strong>Unit 1–7 Completion Avg:</strong> Listed as Unit Completion in your Blackboard Grades.</li>
+              <li><strong>Discussion:</strong> The most up-to-date grade is in your Discussion Blackboard gradebook.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- SECTION 4: REVIEW ESTIMATES FOR REMAINING COURSEWORK -->
+      <section class="card" aria-labelledby="sec-upcoming-heading">
+        <div class="card-header">
+          <h2 id="sec-upcoming-heading">4. Review estimates for remaining coursework</h2>
+        </div>
+        <p class="section-intro">Upcoming coursework is estimated using your entered REAL CHEM category averages. Review or change these estimates.</p>
+
+        <details class="panel-details" id="upcomingDetails">
+          <summary>Review or override 4 upcoming assignments</summary>
+          <div class="details-body">
+            <div class="field-row">
+              <div>
+                <label class="field-label" for="mod20">Module 20 Completion</label>
+                <span class="field-help" id="help-mod20">Leave blank to use Module 1–19 Completion Avg.</span>
+                <div><span class="status-pill wait" id="status-mod20">Waiting for Module 1–19 Avg</span></div>
+                <button type="button" class="btn-restore" id="restore-mod20" style="display:none;" onclick="restoreEstimate('mod20')">Restore automatic estimate</button>
+                <div class="field-error" id="err-mod20" role="alert"></div>
+              </div>
+              <input type="number" id="mod20" inputmode="decimal" step="0.01" aria-describedby="help-mod20 status-mod20 err-mod20" oninput="handleInputChange('mod20')" />
+            </div>
+
+            <div class="field-row">
+              <div>
+                <label class="field-label" for="mod21">Module 21 Completion</label>
+                <span class="field-help" id="help-mod21">Leave blank to use Module 1–19 Completion Avg.</span>
+                <div><span class="status-pill wait" id="status-mod21">Waiting for Module 1–19 Avg</span></div>
+                <button type="button" class="btn-restore" id="restore-mod21" style="display:none;" onclick="restoreEstimate('mod21')">Restore automatic estimate</button>
+                <div class="field-error" id="err-mod21" role="alert"></div>
+              </div>
+              <input type="number" id="mod21" inputmode="decimal" step="0.01" aria-describedby="help-mod21 status-mod21 err-mod21" oninput="handleInputChange('mod21')" />
+            </div>
+
+            <div class="field-row">
+              <div>
+                <label class="field-label" for="cp8">Unit 8 Checkpoint</label>
+                <span class="field-help" id="help-cp8">Leave blank to use Unit 1–7 Checkpoint Avg.</span>
+                <div><span class="status-pill wait" id="status-cp8">Waiting for Unit 1–7 Checkpoint Avg</span></div>
+                <button type="button" class="btn-restore" id="restore-cp8" style="display:none;" onclick="restoreEstimate('cp8')">Restore automatic estimate</button>
+                <div class="field-error" id="err-cp8" role="alert"></div>
+              </div>
+              <input type="number" id="cp8" inputmode="decimal" step="0.01" aria-describedby="help-cp8 status-cp8 err-cp8" oninput="handleInputChange('cp8')" />
+            </div>
+
+            <div class="field-row">
+              <div>
+                <label class="field-label" for="uc8">Unit 8 Completion</label>
+                <span class="field-help" id="help-uc8">Leave blank to use Unit 1–7 Completion Avg.</span>
+                <div><span class="status-pill wait" id="status-uc8">Waiting for Unit 1–7 Completion Avg</span></div>
+                <button type="button" class="btn-restore" id="restore-uc8" style="display:none;" onclick="restoreEstimate('uc8')">Restore automatic estimate</button>
+                <div class="field-error" id="err-uc8" role="alert"></div>
+              </div>
+              <input type="number" id="uc8" inputmode="decimal" step="0.01" aria-describedby="help-uc8 status-uc8 err-uc8" oninput="handleInputChange('uc8')" />
+            </div>
           </div>
         </details>
       </section>
@@ -926,7 +919,7 @@
             <ul>
               <li><strong>Module Completion (10%):</strong> Modules 1–19 = 9.05% (19/21), Module 20 = 0.48% (1/21), Module 21 = 0.48% (1/21).</li>
               <li><strong>Unit Checkpoints (5%):</strong> Units 1–7 = 4.38% (7/8), Unit 8 = 0.63% (1/8).</li>
-              <li><strong>Unit Completion (5%):</strong> Units 1–6 = 3.75% (6/8), Unit 7 = 0.63% (1/8), Unit 8 = 0.63% (1/8).</li>
+              <li><strong>Unit Completion (5%):</strong> Units 1–7 = 4.38% (7/8), Unit 8 = 0.63% (1/8).</li>
               <li><strong>Discussion (20%):</strong> Direct 20% category weight.</li>
               <li><strong>Regular Exams (45%):</strong> Automatically ranked from highest to lowest: highest = 20%, middle = 15%, lowest = 10%.</li>
               <li><strong>Final-Exam Component (15%):</strong> Uses your official <em>Raw Exam Average</em> if you do not take the final, or your cumulative final score if you take it.</li>
@@ -951,12 +944,12 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "chem101_calc_v10_student";
+  const STORAGE_KEY = "chem101_calc_v11_student";
 
   const REQUIRED_FIELDS = [
     { id: "mod1_19", label: "Module 1–19 Completion Avg", min: 0, max: 100 },
     { id: "cp1_7", label: "Unit 1–7 Checkpoint Avg", min: 0, max: 100 },
-    { id: "uc1_6", label: "Unit 1–6 Completion Avg", min: 0, max: 100 },
+    { id: "uc1_7", label: "Unit 1–7 Completion Avg", min: 0, max: 100 },
     { id: "discussion", label: "Discussion", min: 0, max: 100 },
     { id: "exam1", label: "Exam 1", min: 0, max: 100 },
     { id: "exam2", label: "Exam 2", min: 0, max: 100 },
@@ -967,15 +960,14 @@
   const UPCOMING_FIELDS = [
     { id: "mod20", sourceId: "mod1_19", sourceName: "Module 1–19 Avg", min: 0, max: 100 },
     { id: "mod21", sourceId: "mod1_19", sourceName: "Module 1–19 Avg", min: 0, max: 100 },
-    { id: "cp8", sourceId: "cp1_7", sourceName: "Unit 1–7 Avg", min: 0, max: 100 },
-    { id: "uc7", sourceId: "uc1_6", sourceName: "Unit 1–6 Avg", min: 0, max: 100 },
-    { id: "uc8", sourceId: "uc1_6", sourceName: "Unit 1–6 Avg", min: 0, max: 100 }
+    { id: "cp8", sourceId: "cp1_7", sourceName: "Unit 1–7 Checkpoint Avg", min: 0, max: 100 },
+    { id: "uc8", sourceId: "uc1_7", sourceName: "Unit 1–7 Completion Avg", min: 0, max: 100 }
   ];
 
   const EXAMPLE_STATE = {
     mod1_19: "95.00",
     cp1_7: "79.85",
-    uc1_6: "90.00",
+    uc1_7: "90.00",
     discussion: "77.15",
     exam1: "83.00",
     exam2: "74.00",
@@ -984,7 +976,6 @@
     mod20: "",
     mod21: "",
     cp8: "",
-    uc7: "",
     uc8: "",
     b_u1: true,
     b_u4: true,
@@ -1004,7 +995,7 @@
     return {
       mod1_19: "",
       cp1_7: "",
-      uc1_6: "",
+      uc1_7: "",
       discussion: "",
       exam1: "",
       exam2: "",
@@ -1013,7 +1004,6 @@
       mod20: "",
       mod21: "",
       cp8: "",
-      uc7: "",
       uc8: "",
       b_u1: false,
       b_u4: false,
@@ -1269,19 +1259,23 @@
     const cp1_7 = parsed.cp1_7.value;
     const cp8 = parsed.cp8.value;
 
-    const uc1_6 = parsed.uc1_6.value;
-    const uc7 = parsed.uc7.value;
+    const uc1_7 = parsed.uc1_7.value;
     const uc8 = parsed.uc8.value;
 
     const disc = parsed.discussion.value;
 
+    // Weights:
+    // Module Completion (10%): 1-19 = 19/210, 20 = 1/210, 21 = 1/210
+    // Unit Checkpoints (5%): 1-7 = 7/8 of 5% (0.04375), 8 = 1/8 of 5% (0.00625)
+    // Unit Completion (5%): 1-7 = 7/8 of 5% (0.04375), 8 = 1/8 of 5% (0.00625)
+    // Discussion (20%): 0.20
     const cwWeighted =
       m1_19 * (19 / 210) +
       (m20 + m21) * (1 / 210) +
       cp1_7 * 0.04375 +
       cp8 * 0.00625 +
-      uc1_6 * 0.0375 +
-      (uc7 + uc8) * 0.00625 +
+      uc1_7 * 0.04375 +
+      uc8 * 0.00625 +
       disc * 0.20;
 
     const rankedExams = [
@@ -1306,12 +1300,12 @@
     const withoutFinalLetter = toLetterGrade(withoutFinalPct);
 
     let assumptionsText = "";
-    if (estimatedCount === 5) {
-      assumptionsText = "Includes automatic estimates for all 5 upcoming assignments.";
+    if (estimatedCount === 4) {
+      assumptionsText = "Includes automatic estimates for all 4 upcoming assignments.";
     } else if (estimatedCount > 0) {
       assumptionsText = `Includes automatic estimates for ${estimatedCount} upcoming assignment${estimatedCount > 1 ? "s" : ""} and ${overrideCount} entered override${overrideCount > 1 ? "s" : ""}.`;
     } else {
-      assumptionsText = "Uses your entered scores for all 5 upcoming assignments (no automatic estimates).";
+      assumptionsText = "Uses your entered scores for all 4 upcoming assignments (no automatic estimates).";
     }
 
     withoutFinalEl.innerHTML = `
