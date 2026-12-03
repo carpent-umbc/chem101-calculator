@@ -751,32 +751,21 @@
         <div class="category-cluster">
           <div class="field-row">
             <div>
-              <label class="field-label" for="mod1_19">Module 1–19 Completion Avg</label>
-              <span class="field-help" id="help-mod1_19">Listed as Module Completion Average in your Blackboard grades (0–100).</span>
-              <div class="field-error" id="err-mod1_19" role="alert"></div>
+              <label class="field-label" for="mod1_20">Module 1–20 Completion Avg</label>
+              <span class="field-help" id="help-mod1_20">Listed as Module Completion Average in your Blackboard grades (0–100).</span>
+              <div class="field-error" id="err-mod1_20" role="alert"></div>
             </div>
-            <input type="number" id="mod1_19" inputmode="decimal" step="0.01" placeholder="e.g., 92.5" aria-describedby="help-mod1_19 err-mod1_19" oninput="handleInputChange('mod1_19')" />
+            <input type="number" id="mod1_20" inputmode="decimal" step="0.01" placeholder="e.g., 92.5" aria-describedby="help-mod1_20 err-mod1_20" oninput="handleInputChange('mod1_20')" />
           </div>
 
           <div class="upcoming-sublist">
-            <div class="upcoming-sublist-header">Upcoming Module Assignments (Auto-filled from avg, editable)</div>
-
-            <div class="field-row">
-              <div>
-                <label class="field-label" for="mod20">Module 20 Completion</label>
-                <span class="field-help" id="help-mod20">Auto-filled with Module 1–19 Avg; type a new number to override.</span>
-                <div><span class="status-pill wait" id="status-mod20">Waiting for Module 1–19 Avg</span></div>
-                <button type="button" class="btn-restore" id="restore-mod20" style="display:none;" onclick="restoreEstimate('mod20')">Restore automatic estimate</button>
-                <div class="field-error" id="err-mod20" role="alert"></div>
-              </div>
-              <input type="number" id="mod20" inputmode="decimal" step="0.01" placeholder="Auto" aria-describedby="help-mod20 status-mod20 err-mod20" oninput="handleInputChange('mod20')" />
-            </div>
+            <div class="upcoming-sublist-header">Upcoming Module Assignment (Auto-filled from avg, editable)</div>
 
             <div class="field-row">
               <div>
                 <label class="field-label" for="mod21">Module 21 Completion</label>
-                <span class="field-help" id="help-mod21">Auto-filled with Module 1–19 Avg; type a new number to override.</span>
-                <div><span class="status-pill wait" id="status-mod21">Waiting for Module 1–19 Avg</span></div>
+                <span class="field-help" id="help-mod21">Auto-filled with Module 1–20 Avg; type a new number to override.</span>
+                <div><span class="status-pill wait" id="status-mod21">Waiting for Module 1–20 Avg</span></div>
                 <button type="button" class="btn-restore" id="restore-mod21" style="display:none;" onclick="restoreEstimate('mod21')">Restore automatic estimate</button>
                 <div class="field-error" id="err-mod21" role="alert"></div>
               </div>
@@ -908,7 +897,7 @@
             <ul>
               <li><strong>Exam 1, Exam 2, Exam 3:</strong> Your posted exam columns (which include any exam bonus points, excluding survey bonuses). Maximum score is 100%.</li>
               <li><strong>Raw Exam Average:</strong> Listed as Raw Exam Average in your Blackboard grades.</li>
-              <li><strong>Module 1–19 Completion Avg:</strong> Listed as Module Completion Average in your Blackboard grades.</li>
+              <li><strong>Module 1–20 Completion Avg:</strong> Listed as Module Completion Average in your Blackboard grades.</li>
               <li><strong>Unit 1–7 Checkpoint Avg:</strong> Listed as Unit Checkpoint Average in your Blackboard Grades.</li>
               <li><strong>Unit 1–7 Completion Avg:</strong> Listed as Unit Completion in your Blackboard Grades.</li>
               <li><strong>Discussion:</strong> The most up-to-date grade is in your Discussion Blackboard gradebook.</li>
@@ -973,7 +962,7 @@
           <div class="details-body">
             <p><strong>Course Weighting:</strong></p>
             <ul>
-              <li><strong>Module Completion (10%):</strong> Modules 1–19 = 9.05% (19/21), Module 20 = 0.48% (1/21), Module 21 = 0.48% (1/21).</li>
+              <li><strong>Module Completion (10%):</strong> Modules 1–20 = 9.52% (20/21), Module 21 = 0.48% (1/21).</li>
               <li><strong>Unit Checkpoints (5%):</strong> Units 1–7 = 4.38% (7/8), Unit 8 = 0.63% (1/8).</li>
               <li><strong>Unit Completion (5%):</strong> Units 1–7 = 4.38% (7/8), Unit 8 = 0.63% (1/8).</li>
               <li><strong>Discussion (20%):</strong> Direct 20% category weight.</li>
@@ -1000,10 +989,10 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "chem101_calc_v12_student";
+  const STORAGE_KEY = "chem101_calc_v13_student";
 
   const REQUIRED_FIELDS = [
-    { id: "mod1_19", label: "Module 1–19 Completion Avg", min: 0, max: 100 },
+    { id: "mod1_20", label: "Module 1–20 Completion Avg", min: 0, max: 100 },
     { id: "cp1_7", label: "Unit 1–7 Checkpoint Avg", min: 0, max: 100 },
     { id: "uc1_7", label: "Unit 1–7 Completion Avg", min: 0, max: 100 },
     { id: "discussion", label: "Discussion", min: 0, max: 100 },
@@ -1014,14 +1003,13 @@
   ];
 
   const UPCOMING_FIELDS = [
-    { id: "mod20", sourceId: "mod1_19", sourceName: "Module 1–19 Avg", min: 0, max: 100 },
-    { id: "mod21", sourceId: "mod1_19", sourceName: "Module 1–19 Avg", min: 0, max: 100 },
+    { id: "mod21", sourceId: "mod1_20", sourceName: "Module 1–20 Avg", min: 0, max: 100 },
     { id: "cp8", sourceId: "cp1_7", sourceName: "Unit 1–7 Checkpoint Avg", min: 0, max: 100 },
     { id: "uc8", sourceId: "uc1_7", sourceName: "Unit 1–7 Completion Avg", min: 0, max: 100 }
   ];
 
   const EXAMPLE_STATE = {
-    mod1_19: "95.00",
+    mod1_20: "95.00",
     cp1_7: "79.85",
     uc1_7: "90.00",
     discussion: "77.15",
@@ -1029,7 +1017,6 @@
     exam2: "74.00",
     exam3: "86.00",
     rawExamAvg: "78.67",
-    mod20: "",
     mod21: "",
     cp8: "",
     uc8: "",
@@ -1049,7 +1036,7 @@
 
   function createBlankState() {
     return {
-      mod1_19: "",
+      mod1_20: "",
       cp1_7: "",
       uc1_7: "",
       discussion: "",
@@ -1057,7 +1044,6 @@
       exam2: "",
       exam3: "",
       rawExamAvg: "",
-      mod20: "",
       mod21: "",
       cp8: "",
       uc8: "",
@@ -1116,7 +1102,6 @@
     const el = document.getElementById(id);
     if (!el) return;
 
-    // Check if an upcoming field was just edited away from its auto-filled average
     const upcomingMeta = UPCOMING_FIELDS.find((u) => u.id === id);
     if (upcomingMeta) {
       const rawVal = el.value.trim();
@@ -1128,7 +1113,6 @@
         Number.isFinite(Number(rawVal)) &&
         Math.abs(Number(rawVal) - sourceRes.value) < 1e-9
       ) {
-        // Matches source average; keep as automatic estimate
         activeState[id] = "";
       } else {
         activeState[id] = el.value;
@@ -1335,8 +1319,7 @@
       return;
     }
 
-    const m1_19 = parsed.mod1_19.value;
-    const m20 = parsed.mod20.value;
+    const m1_20 = parsed.mod1_20.value;
     const m21 = parsed.mod21.value;
 
     const cp1_7 = parsed.cp1_7.value;
@@ -1348,13 +1331,13 @@
     const disc = parsed.discussion.value;
 
     // Weights:
-    // Module Completion (10%): 1-19 = 19/210, 20 = 1/210, 21 = 1/210
+    // Module Completion (10%): 1-20 = 20/210, 21 = 1/210
     // Unit Checkpoints (5%): 1-7 = 7/8 of 5% (0.04375), 8 = 1/8 of 5% (0.00625)
     // Unit Completion (5%): 1-7 = 7/8 of 5% (0.04375), 8 = 1/8 of 5% (0.00625)
     // Discussion (20%): 0.20
     const cwWeighted =
-      m1_19 * (19 / 210) +
-      (m20 + m21) * (1 / 210) +
+      m1_20 * (20 / 210) +
+      m21 * (1 / 210) +
       cp1_7 * 0.04375 +
       cp8 * 0.00625 +
       uc1_7 * 0.04375 +
@@ -1383,12 +1366,12 @@
     const withoutFinalLetter = toLetterGrade(withoutFinalPct);
 
     let assumptionsText = "";
-    if (estimatedCount === 4) {
-      assumptionsText = "Includes automatic estimates for all 4 upcoming assignments.";
+    if (estimatedCount === 3) {
+      assumptionsText = "Includes automatic estimates for all 3 upcoming assignments.";
     } else if (estimatedCount > 0) {
       assumptionsText = `Includes automatic estimates for ${estimatedCount} upcoming assignment${estimatedCount > 1 ? "s" : ""} and ${overrideCount} entered override${overrideCount > 1 ? "s" : ""}.`;
     } else {
-      assumptionsText = "Uses your entered scores for all 4 upcoming assignments (no automatic estimates).";
+      assumptionsText = "Uses your entered scores for all 3 upcoming assignments (no automatic estimates).";
     }
 
     withoutFinalEl.innerHTML = `
