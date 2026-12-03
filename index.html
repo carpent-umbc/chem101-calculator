@@ -1214,6 +1214,10 @@
     return "F";
   }
 
+  function roundToOneDecimal(val) {
+    return Math.round((val + 1e-12) * 10) / 10;
+  }
+
   function ceilToOneDecimal(val) {
     return Math.ceil((val - 1e-12) * 10) / 10;
   }
@@ -1363,7 +1367,8 @@
 
     const baseWithoutFinalComponent = cwWeighted + rankedExamPts + totalBonus;
     const withoutFinalPct = baseWithoutFinalComponent + rawExamAvg * 0.15;
-    const withoutFinalLetter = toLetterGrade(withoutFinalPct);
+    const displayWithoutFinal = roundToOneDecimal(withoutFinalPct);
+    const withoutFinalLetter = toLetterGrade(displayWithoutFinal);
 
     let assumptionsText = "";
     if (estimatedCount === 3) {
@@ -1376,7 +1381,7 @@
 
     withoutFinalEl.innerHTML = `
       <div class="grade-readout">
-        <span class="grade-pct">${withoutFinalPct.toFixed(1)}%</span>
+        <span class="grade-pct">${displayWithoutFinal.toFixed(1)}%</span>
         <span class="grade-letter-badge">Letter Grade: ${withoutFinalLetter}</span>
       </div>
       <div class="assumptions-notice">${assumptionsText}</div>
@@ -1388,13 +1393,14 @@
     } else {
       const targetNum = Number(targetVal);
       const targetLetter = toLetterGrade(targetNum);
-      const exactRequired = (targetNum - baseWithoutFinalComponent) / 0.15;
-      const roundedRequired = ceilToOneDecimal(exactRequired);
+      // Since grades round to the nearest tenth (Option A), targetNum - 0.05 rounds up to targetNum.0%
+      const exactRequired = (targetNum - 0.05 - baseWithoutFinalComponent) / 0.15;
+      const roundedRequired = Math.max(0, ceilToOneDecimal(exactRequired));
 
-      if (withoutFinalPct >= targetNum) {
+      if (displayWithoutFinal >= targetNum) {
         goalEl.innerHTML = `
           <span class="goal-highlight ok">No final exam needed to reach ${targetLetter} (${targetNum}%)</span>
-          Your projected grade without the final (${withoutFinalPct.toFixed(1)}%) meets your selected goal, assuming the coursework scores shown.
+          Your projected grade without the final (${displayWithoutFinal.toFixed(1)}%) meets your selected goal, assuming the coursework scores shown.
         `;
       } else if (roundedRequired <= 0) {
         goalEl.innerHTML = `
@@ -1402,14 +1408,14 @@
           Your projected grade reaches ${targetLetter} (${targetNum}%) even with a 0% final exam, assuming the coursework scores shown.
         `;
       } else if (roundedRequired > 100) {
-        const maxWith100Final = baseWithoutFinalComponent + 15;
+        const maxWith100Final = roundToOneDecimal(baseWithoutFinalComponent + 15);
         const maxLetter = toLetterGrade(maxWith100Final);
         goalEl.innerHTML = `
           <span class="goal-highlight warn">${targetLetter === "A" ? "An A" : `A ${targetLetter}`} is not reachable through the final exam alone using these coursework estimates.</span>
           Even a <strong>100%</strong> on the cumulative final exam yields a projected course grade of <strong>${maxWith100Final.toFixed(1)}% (${maxLetter})</strong>, assuming the coursework and bonus entries shown.
         `;
       } else {
-        const resultingPct = baseWithoutFinalComponent + roundedRequired * 0.15;
+        const resultingPct = roundToOneDecimal(baseWithoutFinalComponent + roundedRequired * 0.15);
         goalEl.innerHTML = `
           <span class="goal-highlight">Minimum final score needed: ${roundedRequired.toFixed(1)}%</span>
           Scoring <strong>${roundedRequired.toFixed(1)}%</strong> on the cumulative final exam produces <strong>${resultingPct.toFixed(1)}% (${targetLetter})</strong>, assuming the coursework scores shown.
@@ -1424,22 +1430,23 @@
     } else {
       const hypScore = hypRes.value;
       const withFinalPct = baseWithoutFinalComponent + hypScore * 0.15;
-      const withFinalLetter = toLetterGrade(withFinalPct);
-      const diff = withFinalPct - withoutFinalPct;
+      const displayWithFinal = roundToOneDecimal(withFinalPct);
+      const withFinalLetter = toLetterGrade(displayWithFinal);
+      const diff = roundToOneDecimal(displayWithFinal - displayWithoutFinal);
       const diffSign = diff >= 0 ? "+" : "";
 
       let comparisonNote = "";
-      if (Math.abs(hypScore - rawExamAvg) < 0.005) {
-        comparisonNote = `This equals your Raw Exam Average (${rawExamAvg.toFixed(1)}%), resulting in the same course percentage (${withFinalPct.toFixed(1)}%) as not taking the final.`;
+      if (Math.abs(hypScore - rawExamAvg) < 0.005 || Math.abs(diff) < 0.05) {
+        comparisonNote = `This produces the same rounded course percentage (${displayWithFinal.toFixed(1)}%) as not taking the final.`;
       } else if (hypScore > rawExamAvg) {
-        comparisonNote = `Because ${hypScore.toFixed(1)}% is higher than your Raw Exam Average (${rawExamAvg.toFixed(1)}%), the with-final calculation is <strong>${diffSign}${diff.toFixed(1)}%</strong> higher than your without-final projection (${withoutFinalPct.toFixed(1)}%).`;
+        comparisonNote = `Because ${hypScore.toFixed(1)}% is higher than your Raw Exam Average (${rawExamAvg.toFixed(1)}%), the with-final calculation is <strong>${diffSign}${diff.toFixed(1)}%</strong> higher than your without-final projection (${displayWithoutFinal.toFixed(1)}%).`;
       } else {
-        comparisonNote = `Because ${hypScore.toFixed(1)}% is lower than your Raw Exam Average (${rawExamAvg.toFixed(1)}%), the with-final calculation is <strong>${diff.toFixed(1)}%</strong> lower than your without-final projection (${withoutFinalPct.toFixed(1)}%). Under course policy, verify whether taking the final replaces your Raw Exam Average even if the final score is lower.`;
+        comparisonNote = `Because ${hypScore.toFixed(1)}% is lower than your Raw Exam Average (${rawExamAvg.toFixed(1)}%), the with-final calculation is <strong>${diff.toFixed(1)}%</strong> lower than your without-final projection (${displayWithoutFinal.toFixed(1)}%). Under course policy, verify whether taking the final replaces your Raw Exam Average even if the final score is lower.`;
       }
 
       scenarioEl.innerHTML = `
         <div class="grade-readout" style="margin-bottom:6px;">
-          <span class="grade-pct" style="font-size:1.55rem;">${withFinalPct.toFixed(1)}%</span>
+          <span class="grade-pct" style="font-size:1.55rem;">${displayWithFinal.toFixed(1)}%</span>
           <span class="grade-letter-badge">Letter Grade: ${withFinalLetter}</span>
         </div>
         <div>${comparisonNote}</div>
@@ -1457,7 +1464,7 @@
       </div>
     `;
 
-    announceOnce(`Projected grade without the final: ${withoutFinalPct.toFixed(1)} percent, letter grade ${withoutFinalLetter}.`);
+    announceOnce(`Projected grade without the final: ${displayWithoutFinal.toFixed(1)} percent, letter grade ${withoutFinalLetter}.`);
   }
 
   loadStudentState();
