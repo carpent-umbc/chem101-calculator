@@ -916,10 +916,10 @@
             <label for="targetGoal">Target course grade:</label>
             <select id="targetGoal" onchange="handleInputChange('targetGoal')">
               <option value="">Choose a goal...</option>
-              <option value="90">A (90%)</option>
-              <option value="80">B (80%)</option>
-              <option value="70">C (70%)</option>
-              <option value="60">D (60%)</option>
+              <option value="89.5">A (89.5%+)</option>
+              <option value="79.5">B (79.5%+)</option>
+              <option value="69.5">C (69.5%+)</option>
+              <option value="59.5">D (59.5%+)</option>
             </select>
           </div>
           <div class="goal-outcome" id="goalOutput">
@@ -945,6 +945,14 @@
         <details class="panel-details">
           <summary>How this estimate is calculated</summary>
           <div class="details-body">
+            <p><strong>Letter Grade Cutoffs (Tenths Place):</strong></p>
+            <ul>
+              <li><strong>A:</strong> 89.5% and above</li>
+              <li><strong>B:</strong> 79.5% – 89.4%</li>
+              <li><strong>C:</strong> 69.5% – 79.4%</li>
+              <li><strong>D:</strong> 59.5% – 69.4%</li>
+              <li><strong>F:</strong> Below 59.5%</li>
+            </ul>
             <p><strong>Course Weighting:</strong></p>
             <ul>
               <li><strong>Module Completion (10%):</strong> Modules 1–21 final semester average = 10.00%.</li>
@@ -974,7 +982,7 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "chem101_calc_v15_student";
+  const STORAGE_KEY = "chem101_calc_v16_student";
 
   const REQUIRED_FIELDS = [
     { id: "mod1_21", label: "Module 1–21 Completion Avg", min: 0, max: 100 },
@@ -1009,7 +1017,7 @@
     b_u8: false,
     b_pre: true,
     b_post: false,
-    targetGoal: "80",
+    targetGoal: "79.5",
     hypFinal: ""
   };
 
@@ -1188,20 +1196,21 @@
     }
   }
 
-  function toLetterGrade(score) {
-    if (score >= 90) return "A";
-    if (score >= 80) return "B";
-    if (score >= 70) return "C";
-    if (score >= 60) return "D";
-    return "F";
-  }
-
   function roundToOneDecimal(val) {
     return Math.round((val + 1e-12) * 10) / 10;
   }
 
   function ceilToOneDecimal(val) {
     return Math.ceil((val - 1e-12) * 10) / 10;
+  }
+
+  function toLetterGrade(score) {
+    const tenths = roundToOneDecimal(score);
+    if (tenths >= 89.5) return "A";
+    if (tenths >= 79.5) return "B";
+    if (tenths >= 69.5) return "C";
+    if (tenths >= 59.5) return "D";
+    return "F";
   }
 
   function announceOnce(message) {
@@ -1371,20 +1380,22 @@
     if (!targetVal) {
       goalEl.textContent = "Select a target course grade above to see the minimum final exam score needed.";
     } else {
-      const targetNum = Number(targetVal);
+      const targetNum = Number(targetVal); // 89.5, 79.5, 69.5, or 59.5
       const targetLetter = toLetterGrade(targetNum);
+      // Since final grades round to the tenths place (e.g., 89.45% -> 89.5%),
+      // reaching targetNum in the tenths place requires raw score >= targetNum - 0.05
       const exactRequired = (targetNum - 0.05 - baseWithoutFinalComponent) / 0.15;
       const roundedRequired = Math.max(0, ceilToOneDecimal(exactRequired));
 
       if (displayWithoutFinal >= targetNum) {
         goalEl.innerHTML = `
-          <span class="goal-highlight ok">No final exam needed to reach ${targetLetter} (${targetNum}%)</span>
+          <span class="goal-highlight ok">No final exam needed to reach ${targetLetter} (${targetNum.toFixed(1)}%+)</span>
           Your projected grade without the final (${displayWithoutFinal.toFixed(1)}%) meets your selected goal, assuming the coursework scores shown.
         `;
       } else if (roundedRequired <= 0) {
         goalEl.innerHTML = `
           <span class="goal-highlight ok">0.0% needed on the final</span>
-          Your projected grade reaches ${targetLetter} (${targetNum}%) even with a 0% final exam, assuming the coursework scores shown.
+          Your projected grade reaches ${targetLetter} (${targetNum.toFixed(1)}%+) even with a 0% final exam, assuming the coursework scores shown.
         `;
       } else if (roundedRequired > 100) {
         const maxWith100Final = roundToOneDecimal(baseWithoutFinalComponent + 15);
