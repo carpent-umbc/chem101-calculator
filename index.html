@@ -747,30 +747,15 @@
         </div>
         <p class="section-intro">Enter your current REAL CHEM averages from Blackboard. Upcoming assignments below each average will auto-populate with that average—edit any upcoming score to override it.</p>
 
-        <!-- MODULE COMPLETION CLUSTER -->
+        <!-- MODULE COMPLETION CLUSTER (FINAL SEMESTER GRADE) -->
         <div class="category-cluster">
           <div class="field-row">
             <div>
-              <label class="field-label" for="mod1_20">Module 1–20 Completion Avg</label>
-              <span class="field-help" id="help-mod1_20">Listed as Module Completion Average in your Blackboard grades (0–100).</span>
-              <div class="field-error" id="err-mod1_20" role="alert"></div>
+              <label class="field-label" for="mod1_21">Module 1–21 Completion Avg</label>
+              <span class="field-help" id="help-mod1_21">Final module completion grade for the semester, listed as Module Completion Average in your Blackboard grades (0–100).</span>
+              <div class="field-error" id="err-mod1_21" role="alert"></div>
             </div>
-            <input type="number" id="mod1_20" inputmode="decimal" step="0.01" placeholder="e.g., 92.5" aria-describedby="help-mod1_20 err-mod1_20" oninput="handleInputChange('mod1_20')" />
-          </div>
-
-          <div class="upcoming-sublist">
-            <div class="upcoming-sublist-header">Upcoming Module Assignment (Auto-filled from avg, editable)</div>
-
-            <div class="field-row">
-              <div>
-                <label class="field-label" for="mod21">Module 21 Completion</label>
-                <span class="field-help" id="help-mod21">Auto-filled with Module 1–20 Avg; type a new number to override.</span>
-                <div><span class="status-pill wait" id="status-mod21">Waiting for Module 1–20 Avg</span></div>
-                <button type="button" class="btn-restore" id="restore-mod21" style="display:none;" onclick="restoreEstimate('mod21')">Restore automatic estimate</button>
-                <div class="field-error" id="err-mod21" role="alert"></div>
-              </div>
-              <input type="number" id="mod21" inputmode="decimal" step="0.01" placeholder="Auto" aria-describedby="help-mod21 status-mod21 err-mod21" oninput="handleInputChange('mod21')" />
-            </div>
+            <input type="number" id="mod1_21" inputmode="decimal" step="0.01" placeholder="e.g., 92.5" aria-describedby="help-mod1_21 err-mod1_21" oninput="handleInputChange('mod1_21')" />
           </div>
         </div>
 
@@ -897,7 +882,7 @@
             <ul>
               <li><strong>Exam 1, Exam 2, Exam 3:</strong> Your posted exam columns (which include any exam bonus points, excluding survey bonuses). Maximum score is 100%.</li>
               <li><strong>Raw Exam Average:</strong> Listed as Raw Exam Average in your Blackboard grades.</li>
-              <li><strong>Module 1–20 Completion Avg:</strong> Listed as Module Completion Average in your Blackboard grades.</li>
+              <li><strong>Module 1–21 Completion Avg:</strong> Final module completion grade for the semester, listed as Module Completion Average in your Blackboard grades.</li>
               <li><strong>Unit 1–7 Checkpoint Avg:</strong> Listed as Unit Checkpoint Average in your Blackboard Grades.</li>
               <li><strong>Unit 1–7 Completion Avg:</strong> Listed as Unit Completion in your Blackboard Grades.</li>
               <li><strong>Discussion:</strong> The most up-to-date grade is in your Discussion Blackboard gradebook.</li>
@@ -962,7 +947,7 @@
           <div class="details-body">
             <p><strong>Course Weighting:</strong></p>
             <ul>
-              <li><strong>Module Completion (10%):</strong> Modules 1–20 = 9.52% (20/21), Module 21 = 0.48% (1/21).</li>
+              <li><strong>Module Completion (10%):</strong> Modules 1–21 final semester average = 10.00%.</li>
               <li><strong>Unit Checkpoints (5%):</strong> Units 1–7 = 4.38% (7/8), Unit 8 = 0.63% (1/8).</li>
               <li><strong>Unit Completion (5%):</strong> Units 1–7 = 4.38% (7/8), Unit 8 = 0.63% (1/8).</li>
               <li><strong>Discussion (20%):</strong> Direct 20% category weight.</li>
@@ -989,10 +974,10 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "chem101_calc_v14_student";
+  const STORAGE_KEY = "chem101_calc_v15_student";
 
   const REQUIRED_FIELDS = [
-    { id: "mod1_20", label: "Module 1–20 Completion Avg", min: 0, max: 100 },
+    { id: "mod1_21", label: "Module 1–21 Completion Avg", min: 0, max: 100 },
     { id: "cp1_7", label: "Unit 1–7 Checkpoint Avg", min: 0, max: 100 },
     { id: "uc1_7", label: "Unit 1–7 Completion Avg", min: 0, max: 100 },
     { id: "discussion", label: "Discussion", min: 0, max: 100 },
@@ -1003,13 +988,12 @@
   ];
 
   const UPCOMING_FIELDS = [
-    { id: "mod21", sourceId: "mod1_20", sourceName: "Module 1–20 Avg", min: 0, max: 100 },
     { id: "cp8", sourceId: "cp1_7", sourceName: "Unit 1–7 Checkpoint Avg", min: 0, max: 100 },
     { id: "uc8", sourceId: "uc1_7", sourceName: "Unit 1–7 Completion Avg", min: 0, max: 100 }
   ];
 
   const EXAMPLE_STATE = {
-    mod1_20: "95.00",
+    mod1_21: "95.00",
     cp1_7: "79.85",
     uc1_7: "90.00",
     discussion: "77.15",
@@ -1017,7 +1001,6 @@
     exam2: "74.00",
     exam3: "86.00",
     rawExamAvg: "78.67",
-    mod21: "",
     cp8: "",
     uc8: "",
     b_u1: true,
@@ -1036,7 +1019,7 @@
 
   function createBlankState() {
     return {
-      mod1_20: "",
+      mod1_21: "",
       cp1_7: "",
       uc1_7: "",
       discussion: "",
@@ -1044,7 +1027,6 @@
       exam2: "",
       exam3: "",
       rawExamAvg: "",
-      mod21: "",
       cp8: "",
       uc8: "",
       b_u1: false,
@@ -1323,8 +1305,7 @@
       return;
     }
 
-    const m1_20 = parsed.mod1_20.value;
-    const m21 = parsed.mod21.value;
+    const m1_21 = parsed.mod1_21.value;
 
     const cp1_7 = parsed.cp1_7.value;
     const cp8 = parsed.cp8.value;
@@ -1335,13 +1316,12 @@
     const disc = parsed.discussion.value;
 
     // Weights:
-    // Module Completion (10%): 1-20 = 20/210, 21 = 1/210
+    // Module Completion (10%): 1-21 final semester average = 0.10
     // Unit Checkpoints (5%): 1-7 = 7/8 of 5% (0.04375), 8 = 1/8 of 5% (0.00625)
     // Unit Completion (5%): 1-7 = 7/8 of 5% (0.04375), 8 = 1/8 of 5% (0.00625)
     // Discussion (20%): 0.20
     const cwWeighted =
-      m1_20 * (20 / 210) +
-      m21 * (1 / 210) +
+      m1_21 * 0.10 +
       cp1_7 * 0.04375 +
       cp8 * 0.00625 +
       uc1_7 * 0.04375 +
@@ -1371,12 +1351,12 @@
     const withoutFinalLetter = toLetterGrade(displayWithoutFinal);
 
     let assumptionsText = "";
-    if (estimatedCount === 3) {
-      assumptionsText = "Includes automatic estimates for all 3 upcoming assignments.";
-    } else if (estimatedCount > 0) {
-      assumptionsText = `Includes automatic estimates for ${estimatedCount} upcoming assignment${estimatedCount > 1 ? "s" : ""} and ${overrideCount} entered override${overrideCount > 1 ? "s" : ""}.`;
+    if (estimatedCount === 2) {
+      assumptionsText = "Includes automatic estimates for both upcoming Unit 8 assignments.";
+    } else if (estimatedCount === 1) {
+      assumptionsText = "Includes an automatic estimate for 1 upcoming Unit 8 assignment and 1 entered override.";
     } else {
-      assumptionsText = "Uses your entered scores for all 3 upcoming assignments (no automatic estimates).";
+      assumptionsText = "Uses your entered scores for both upcoming Unit 8 assignments (no automatic estimates).";
     }
 
     withoutFinalEl.innerHTML = `
@@ -1393,7 +1373,6 @@
     } else {
       const targetNum = Number(targetVal);
       const targetLetter = toLetterGrade(targetNum);
-      // Since grades round to the nearest tenth (Option A), targetNum - 0.05 rounds up to targetNum.0%
       const exactRequired = (targetNum - 0.05 - baseWithoutFinalComponent) / 0.15;
       const roundedRequired = Math.max(0, ceilToOneDecimal(exactRequired));
 
