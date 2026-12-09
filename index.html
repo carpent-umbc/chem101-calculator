@@ -501,6 +501,23 @@
       color: #ffffff;
     }
 
+    .floor-callout {
+      margin-top: 10px;
+      padding: 9px 11px;
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-left: 3.5px solid var(--primary);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: #1e293b;
+    }
+
+    .floor-callout strong.floor-title {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+    }
+
     .assumptions-notice {
       font-size: 0.82rem;
       color: var(--muted);
@@ -508,7 +525,7 @@
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 7px 10px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .goal-row {
@@ -745,7 +762,7 @@
         <div class="card-header">
           <h2 id="sec-realchem-heading">2. REAL CHEM Scores</h2>
         </div>
-        <p class="section-intro">Enter your current REAL CHEM averages from Blackboard. Upcoming assignments below each average will auto-populate with that average—edit any upcoming score to override it.</p>
+        <p class="section-intro">Enter your REAL CHEM averages from Blackboard. Unit 8 Checkpoint auto-populates with your Unit 1–7 Checkpoint average—edit it to override.</p>
 
         <!-- MODULE COMPLETION CLUSTER (FINAL SEMESTER GRADE) -->
         <div class="category-cluster">
@@ -786,30 +803,15 @@
           </div>
         </div>
 
-        <!-- UNIT COMPLETION CLUSTER -->
+        <!-- UNIT COMPLETION CLUSTER (FINAL SEMESTER GRADE) -->
         <div class="category-cluster">
           <div class="field-row">
             <div>
-              <label class="field-label" for="uc1_7">Unit 1–7 Completion Avg</label>
-              <span class="field-help" id="help-uc1_7">Listed as Unit Completion in your Blackboard Grades (0–100).</span>
-              <div class="field-error" id="err-uc1_7" role="alert"></div>
+              <label class="field-label" for="uc1_8">Unit 1–8 Completion Avg</label>
+              <span class="field-help" id="help-uc1_8">Final unit completion grade for the semester, listed as Unit Completion in your Blackboard Grades (0–100).</span>
+              <div class="field-error" id="err-uc1_8" role="alert"></div>
             </div>
-            <input type="number" id="uc1_7" inputmode="decimal" step="0.01" placeholder="e.g., 90.0" aria-describedby="help-uc1_7 err-uc1_7" oninput="handleInputChange('uc1_7')" />
-          </div>
-
-          <div class="upcoming-sublist">
-            <div class="upcoming-sublist-header">Upcoming Unit Assignment (Auto-filled from avg, editable)</div>
-
-            <div class="field-row">
-              <div>
-                <label class="field-label" for="uc8">Unit 8 Completion</label>
-                <span class="field-help" id="help-uc8">Auto-filled with Unit 1–7 Completion Avg; type a new number to override.</span>
-                <div><span class="status-pill wait" id="status-uc8">Waiting for Unit 1–7 Completion Avg</span></div>
-                <button type="button" class="btn-restore" id="restore-uc8" style="display:none;" onclick="restoreEstimate('uc8')">Restore automatic estimate</button>
-                <div class="field-error" id="err-uc8" role="alert"></div>
-              </div>
-              <input type="number" id="uc8" inputmode="decimal" step="0.01" placeholder="Auto" aria-describedby="help-uc8 status-uc8 err-uc8" oninput="handleInputChange('uc8')" />
-            </div>
+            <input type="number" id="uc1_8" inputmode="decimal" step="0.01" placeholder="e.g., 90.0" aria-describedby="help-uc1_8 err-uc1_8" oninput="handleInputChange('uc1_8')" />
           </div>
         </div>
 
@@ -884,7 +886,7 @@
               <li><strong>Raw Exam Average:</strong> Listed as Raw Exam Average in your Blackboard grades.</li>
               <li><strong>Module 1–21 Completion Avg:</strong> Final module completion grade for the semester, listed as Module Completion Average in your Blackboard grades.</li>
               <li><strong>Unit 1–7 Checkpoint Avg:</strong> Listed as Unit Checkpoint Average in your Blackboard Grades.</li>
-              <li><strong>Unit 1–7 Completion Avg:</strong> Listed as Unit Completion in your Blackboard Grades.</li>
+              <li><strong>Unit 1–8 Completion Avg:</strong> Final unit completion grade for the semester, listed as Unit Completion in your Blackboard Grades.</li>
               <li><strong>Discussion:</strong> The most up-to-date grade is in your Discussion Blackboard gradebook.</li>
             </ul>
           </div>
@@ -957,7 +959,7 @@
             <ul>
               <li><strong>Module Completion (10%):</strong> Modules 1–21 final semester average = 10.00%.</li>
               <li><strong>Unit Checkpoints (5%):</strong> Units 1–7 = 4.38% (7/8), Unit 8 = 0.63% (1/8).</li>
-              <li><strong>Unit Completion (5%):</strong> Units 1–7 = 4.38% (7/8), Unit 8 = 0.63% (1/8).</li>
+              <li><strong>Unit Completion (5%):</strong> Units 1–8 final semester average = 5.00%.</li>
               <li><strong>Discussion (20%):</strong> Direct 20% category weight.</li>
               <li><strong>Regular Exams (45%):</strong> Automatically ranked from highest to lowest: highest = 20%, middle = 15%, lowest = 10%.</li>
               <li><strong>Final-Exam Component (15%):</strong> Uses your official <em>Raw Exam Average</em> if you do not take the final, or your cumulative final score if you take it.</li>
@@ -982,12 +984,12 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "chem101_calc_v16_student";
+  const STORAGE_KEY = "chem101_calc_v17_student";
 
   const REQUIRED_FIELDS = [
     { id: "mod1_21", label: "Module 1–21 Completion Avg", min: 0, max: 100 },
     { id: "cp1_7", label: "Unit 1–7 Checkpoint Avg", min: 0, max: 100 },
-    { id: "uc1_7", label: "Unit 1–7 Completion Avg", min: 0, max: 100 },
+    { id: "uc1_8", label: "Unit 1–8 Completion Avg", min: 0, max: 100 },
     { id: "discussion", label: "Discussion", min: 0, max: 100 },
     { id: "exam1", label: "Exam 1", min: 0, max: 100 },
     { id: "exam2", label: "Exam 2", min: 0, max: 100 },
@@ -996,21 +998,19 @@
   ];
 
   const UPCOMING_FIELDS = [
-    { id: "cp8", sourceId: "cp1_7", sourceName: "Unit 1–7 Checkpoint Avg", min: 0, max: 100 },
-    { id: "uc8", sourceId: "uc1_7", sourceName: "Unit 1–7 Completion Avg", min: 0, max: 100 }
+    { id: "cp8", sourceId: "cp1_7", sourceName: "Unit 1–7 Checkpoint Avg", min: 0, max: 100 }
   ];
 
   const EXAMPLE_STATE = {
     mod1_21: "95.00",
     cp1_7: "79.85",
-    uc1_7: "90.00",
+    uc1_8: "90.00",
     discussion: "77.15",
     exam1: "83.00",
     exam2: "74.00",
     exam3: "86.00",
     rawExamAvg: "78.67",
     cp8: "",
-    uc8: "",
     b_u1: true,
     b_u4: true,
     b_u6: false,
@@ -1029,14 +1029,13 @@
     return {
       mod1_21: "",
       cp1_7: "",
-      uc1_7: "",
+      uc1_8: "",
       discussion: "",
       exam1: "",
       exam2: "",
       exam3: "",
       rawExamAvg: "",
       cp8: "",
-      uc8: "",
       b_u1: false,
       b_u4: false,
       b_u6: false,
@@ -1213,6 +1212,14 @@
     return "F";
   }
 
+  function getLetterFloor(letter) {
+    if (letter === "A") return 89.5;
+    if (letter === "B") return 79.5;
+    if (letter === "C") return 69.5;
+    if (letter === "D") return 59.5;
+    return null;
+  }
+
   function announceOnce(message) {
     if (message === lastAnnouncement) return;
     lastAnnouncement = message;
@@ -1234,9 +1241,8 @@
       if (res.status === "empty") hasRequiredMissing = true;
     });
 
-    // 2. Validate and resolve inline upcoming coursework estimates
+    // 2. Validate and resolve inline upcoming coursework estimate (Unit 8 Checkpoint)
     let estimatedCount = 0;
-    let overrideCount = 0;
     let hasUpcomingInvalid = false;
 
     UPCOMING_FIELDS.forEach((u) => {
@@ -1255,7 +1261,6 @@
         restoreBtn.style.display = "inline-block";
         parsed[u.id] = { status: "invalid", value: null };
       } else if (res.status === "valid") {
-        overrideCount++;
         inputEl.classList.remove("is-estimated");
         statusEl.className = "status-pill ovr";
         statusEl.textContent = `Entered override (${res.value.toFixed(2)}%)`;
@@ -1319,22 +1324,20 @@
     const cp1_7 = parsed.cp1_7.value;
     const cp8 = parsed.cp8.value;
 
-    const uc1_7 = parsed.uc1_7.value;
-    const uc8 = parsed.uc8.value;
+    const uc1_8 = parsed.uc1_8.value;
 
     const disc = parsed.discussion.value;
 
     // Weights:
     // Module Completion (10%): 1-21 final semester average = 0.10
     // Unit Checkpoints (5%): 1-7 = 7/8 of 5% (0.04375), 8 = 1/8 of 5% (0.00625)
-    // Unit Completion (5%): 1-7 = 7/8 of 5% (0.04375), 8 = 1/8 of 5% (0.00625)
+    // Unit Completion (5%): 1-8 final semester average = 0.05
     // Discussion (20%): 0.20
     const cwWeighted =
       m1_21 * 0.10 +
       cp1_7 * 0.04375 +
       cp8 * 0.00625 +
-      uc1_7 * 0.04375 +
-      uc8 * 0.00625 +
+      uc1_8 * 0.05 +
       disc * 0.20;
 
     const rankedExams = [
@@ -1359,20 +1362,46 @@
     const displayWithoutFinal = roundToOneDecimal(withoutFinalPct);
     const withoutFinalLetter = toLetterGrade(displayWithoutFinal);
 
-    let assumptionsText = "";
-    if (estimatedCount === 2) {
-      assumptionsText = "Includes automatic estimates for both upcoming Unit 8 assignments.";
-    } else if (estimatedCount === 1) {
-      assumptionsText = "Includes an automatic estimate for 1 upcoming Unit 8 assignment and 1 entered override.";
+    // Minimum final exam score to avoid dropping a letter grade
+    const currentFloor = getLetterFloor(withoutFinalLetter);
+    let floorHtml = "";
+    if (currentFloor === null) {
+      floorHtml = `
+        <div class="floor-callout">
+          <strong class="floor-title">Minimum final exam score to avoid dropping a letter grade: N/A</strong>
+          Your current projection is below the D cutoff (59.5%). Use the goal selector below to see what final score is needed to reach a D or C.
+        </div>
+      `;
     } else {
-      assumptionsText = "Uses your entered scores for both upcoming Unit 8 assignments (no automatic estimates).";
+      const exactFloorFinal = (currentFloor - 0.05 - baseWithoutFinalComponent) / 0.15;
+      const minKeepFinal = Math.max(0, ceilToOneDecimal(exactFloorFinal));
+      if (minKeepFinal <= 0) {
+        floorHtml = `
+          <div class="floor-callout">
+            <strong class="floor-title">Minimum final exam score to avoid dropping a letter grade: 0.0%</strong>
+            Assuming the coursework scores shown, your projected grade stays at <strong>${withoutFinalLetter} (${currentFloor.toFixed(1)}%+)</strong> even with a 0% on the cumulative final exam.
+          </div>
+        `;
+      } else {
+        floorHtml = `
+          <div class="floor-callout">
+            <strong class="floor-title">Minimum final exam score to avoid dropping a letter grade: ${minKeepFinal.toFixed(1)}%</strong>
+            If you take the cumulative final exam and it replaces your Raw Exam Average, scoring below <strong>${minKeepFinal.toFixed(1)}%</strong> would drop your projected letter grade below <strong>${withoutFinalLetter} (${currentFloor.toFixed(1)}%)</strong>, assuming the coursework scores shown.
+          </div>
+        `;
+      }
     }
+
+    const assumptionsText = estimatedCount === 1
+      ? "Includes an automatic estimate for Unit 8 Checkpoint."
+      : "Uses your entered score for Unit 8 Checkpoint (no automatic estimates).";
 
     withoutFinalEl.innerHTML = `
       <div class="grade-readout">
         <span class="grade-pct">${displayWithoutFinal.toFixed(1)}%</span>
         <span class="grade-letter-badge">Letter Grade: ${withoutFinalLetter}</span>
       </div>
+      ${floorHtml}
       <div class="assumptions-notice">${assumptionsText}</div>
     `;
 
@@ -1382,8 +1411,6 @@
     } else {
       const targetNum = Number(targetVal); // 89.5, 79.5, 69.5, or 59.5
       const targetLetter = toLetterGrade(targetNum);
-      // Since final grades round to the tenths place (e.g., 89.45% -> 89.5%),
-      // reaching targetNum in the tenths place requires raw score >= targetNum - 0.05
       const exactRequired = (targetNum - 0.05 - baseWithoutFinalComponent) / 0.15;
       const roundedRequired = Math.max(0, ceilToOneDecimal(exactRequired));
 
