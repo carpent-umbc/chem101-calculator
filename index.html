@@ -22,7 +22,6 @@
       --err-bg: #fef2f2;
       --err-border: #dc2626;
       --err-text: #991b1b;
-      --auto-bg: #f8fafc;
       --radius: 10px;
     }
 
@@ -196,50 +195,6 @@
       border-bottom: none;
     }
 
-    .category-cluster {
-      padding: 12px 0;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .category-cluster:last-of-type {
-      border-bottom: none;
-    }
-
-    .category-cluster > .field-row {
-      padding-top: 0;
-      border-bottom: none;
-    }
-
-    .upcoming-sublist {
-      margin: 4px 0 2px 14px;
-      padding: 4px 12px;
-      background: #f8fafc;
-      border-left: 3px solid #93c5fd;
-      border-radius: 0 8px 8px 0;
-    }
-
-    .upcoming-sublist-header {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--primary-dark);
-      padding-top: 4px;
-    }
-
-    .upcoming-sublist .field-row {
-      padding: 8px 0;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .upcoming-sublist .field-row:last-child {
-      border-bottom: none;
-    }
-
-    .upcoming-sublist .field-label {
-      font-size: 0.88rem;
-    }
-
     .field-label {
       display: block;
       font-size: 0.93rem;
@@ -302,54 +257,9 @@
       background: #ffffff;
     }
 
-    input[type="number"].is-estimated {
-      background: #ffffff;
-      border-style: dashed;
-      border-color: #64748b;
-      color: #334155;
-    }
-
     input[type="number"].invalid {
       border-color: var(--err-border);
       background: var(--err-bg);
-    }
-
-    .status-pill {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 4px;
-      margin-top: 4px;
-    }
-
-    .status-pill.est {
-      background: #e2e8f0;
-      color: #334155;
-    }
-
-    .status-pill.ovr {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .status-pill.wait {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .btn-restore {
-      display: inline-block;
-      margin-top: 5px;
-      padding: 3px 8px;
-      font-size: 0.76rem;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      color: var(--primary);
-    }
-
-    .btn-restore:hover {
-      background: var(--primary-soft);
     }
 
     details.panel-details {
@@ -518,16 +428,6 @@
       margin-bottom: 2px;
     }
 
-    .assumptions-notice {
-      font-size: 0.82rem;
-      color: var(--muted);
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 7px 10px;
-      margin-top: 8px;
-    }
-
     .goal-row {
       display: flex;
       align-items: center;
@@ -656,10 +556,6 @@
         gap: 8px;
       }
 
-      .upcoming-sublist {
-        margin-left: 6px;
-      }
-
       input[type="number"] {
         text-align: left;
       }
@@ -676,7 +572,7 @@
   <header>
     <div>
       <h1>FA26 CHEM 101 — Final Grade Estimator</h1>
-      <p>Estimate your course standing and see how the optional cumulative final exam affects your grade.</p>
+      <p>Estimate your final course standing and see how the optional cumulative final exam affects your grade.</p>
     </div>
     <div class="header-actions">
       <button type="button" class="btn-example" id="btnExample" onclick="toggleExampleMode()">View an example</button>
@@ -757,67 +653,43 @@
         </div>
       </section>
 
-      <!-- SECTION 2: REAL CHEM SCORES, INLINE UPCOMING ESTIMATES & EXPLORATION BONUSES -->
+      <!-- SECTION 2: REAL CHEM SCORES & EXPLORATION BONUSES -->
       <section class="card" aria-labelledby="sec-realchem-heading">
         <div class="card-header">
           <h2 id="sec-realchem-heading">2. REAL CHEM Scores</h2>
         </div>
-        <p class="section-intro">Enter your REAL CHEM averages from Blackboard. Unit 8 Checkpoint auto-populates with your Unit 1–7 Checkpoint average—edit it to override.</p>
+        <p class="section-intro">Enter your final semester REAL CHEM averages from Blackboard.</p>
 
-        <!-- MODULE COMPLETION CLUSTER (FINAL SEMESTER GRADE) -->
-        <div class="category-cluster">
-          <div class="field-row">
-            <div>
-              <label class="field-label" for="mod1_21">Module 1–21 Completion Avg</label>
-              <span class="field-help" id="help-mod1_21">Final module completion grade for the semester, listed as Module Completion Average in your Blackboard grades (0–100).</span>
-              <div class="field-error" id="err-mod1_21" role="alert"></div>
-            </div>
-            <input type="number" id="mod1_21" inputmode="decimal" step="0.01" placeholder="e.g., 92.5" aria-describedby="help-mod1_21 err-mod1_21" oninput="handleInputChange('mod1_21')" />
+        <div class="field-row">
+          <div>
+            <label class="field-label" for="mod1_21">Module 1–21 Completion Avg</label>
+            <span class="field-help" id="help-mod1_21">Final module completion grade for the semester, listed as Module Completion Average in your Blackboard grades (0–100).</span>
+            <div class="field-error" id="err-mod1_21" role="alert"></div>
           </div>
+          <input type="number" id="mod1_21" inputmode="decimal" step="0.01" placeholder="e.g., 92.5" aria-describedby="help-mod1_21 err-mod1_21" oninput="handleInputChange('mod1_21')" />
         </div>
 
-        <!-- UNIT CHECKPOINT CLUSTER -->
-        <div class="category-cluster">
-          <div class="field-row">
-            <div>
-              <label class="field-label" for="cp1_7">Unit 1–7 Checkpoint Avg</label>
-              <span class="field-help" id="help-cp1_7">Listed as Unit Checkpoint Average in your Blackboard Grades (0–100).</span>
-              <div class="field-error" id="err-cp1_7" role="alert"></div>
-            </div>
-            <input type="number" id="cp1_7" inputmode="decimal" step="0.01" placeholder="e.g., 81.0" aria-describedby="help-cp1_7 err-cp1_7" oninput="handleInputChange('cp1_7')" />
+        <div class="field-row">
+          <div>
+            <label class="field-label" for="cp1_8">Unit 1–8 Checkpoint Avg</label>
+            <span class="field-help" id="help-cp1_8">Final unit checkpoint grade for the semester, listed as Unit Checkpoint Average in your Blackboard Grades (0–100).</span>
+            <div class="field-error" id="err-cp1_8" role="alert"></div>
           </div>
-
-          <div class="upcoming-sublist">
-            <div class="upcoming-sublist-header">Upcoming Checkpoint Assignment (Auto-filled from avg, editable)</div>
-
-            <div class="field-row">
-              <div>
-                <label class="field-label" for="cp8">Unit 8 Checkpoint</label>
-                <span class="field-help" id="help-cp8">Auto-filled with Unit 1–7 Checkpoint Avg; type a new number to override.</span>
-                <div><span class="status-pill wait" id="status-cp8">Waiting for Unit 1–7 Checkpoint Avg</span></div>
-                <button type="button" class="btn-restore" id="restore-cp8" style="display:none;" onclick="restoreEstimate('cp8')">Restore automatic estimate</button>
-                <div class="field-error" id="err-cp8" role="alert"></div>
-              </div>
-              <input type="number" id="cp8" inputmode="decimal" step="0.01" placeholder="Auto" aria-describedby="help-cp8 status-cp8 err-cp8" oninput="handleInputChange('cp8')" />
-            </div>
-          </div>
+          <input type="number" id="cp1_8" inputmode="decimal" step="0.01" placeholder="e.g., 81.0" aria-describedby="help-cp1_8 err-cp1_8" oninput="handleInputChange('cp1_8')" />
         </div>
 
-        <!-- UNIT COMPLETION CLUSTER (FINAL SEMESTER GRADE) -->
-        <div class="category-cluster">
-          <div class="field-row">
-            <div>
-              <label class="field-label" for="uc1_8">Unit 1–8 Completion Avg</label>
-              <span class="field-help" id="help-uc1_8">Final unit completion grade for the semester, listed as Unit Completion in your Blackboard Grades (0–100).</span>
-              <div class="field-error" id="err-uc1_8" role="alert"></div>
-            </div>
-            <input type="number" id="uc1_8" inputmode="decimal" step="0.01" placeholder="e.g., 90.0" aria-describedby="help-uc1_8 err-uc1_8" oninput="handleInputChange('uc1_8')" />
+        <div class="field-row">
+          <div>
+            <label class="field-label" for="uc1_8">Unit 1–8 Completion Avg</label>
+            <span class="field-help" id="help-uc1_8">Final unit completion grade for the semester, listed as Unit Completion in your Blackboard Grades (0–100).</span>
+            <div class="field-error" id="err-uc1_8" role="alert"></div>
           </div>
+          <input type="number" id="uc1_8" inputmode="decimal" step="0.01" placeholder="e.g., 90.0" aria-describedby="help-uc1_8 err-uc1_8" oninput="handleInputChange('uc1_8')" />
         </div>
 
-        <div class="sub-group-title">REAL CHEM Exploration Bonuses (95%+ required, 5 attempts, due Dec 9 at 11:59 PM)</div>
+        <div class="sub-group-title">REAL CHEM Exploration Bonuses (95%+ earned)</div>
         <div class="bonus-note">
-          <strong>Prevent double counting:</strong> Enter your <em>Unit 1–7 Checkpoint Avg</em> above <strong>before</strong> Exploration bonuses. Only check bonuses you have earned or plan to earn.
+          <strong>Prevent double counting:</strong> Enter your <em>Unit 1–8 Checkpoint Avg</em> above <strong>before</strong> Exploration bonuses. Only check the Explorations you completed with 95% or higher.
         </div>
         <div class="bonus-list">
           <label class="bonus-option" for="b_u1">
@@ -853,7 +725,7 @@
         <details class="panel-details">
           <summary>Full Exploration titles &amp; bonus rules</summary>
           <div class="details-body">
-            <p>Each Exploration in <strong>REAL CHEM</strong> completed with a score of <strong>95% or higher</strong> (within 5 attempts, due <strong>December 9 at 11:59 PM</strong>) adds <strong>+1% point</strong> to your Unit Checkpoint average, which adds <strong>+0.05%</strong> to your overall course grade:</p>
+            <p>Each Exploration in <strong>REAL CHEM</strong> completed with a score of <strong>95% or higher</strong> adds <strong>+1% point</strong> to your Unit Checkpoint average, which adds <strong>+0.05%</strong> to your overall course grade:</p>
             <ul>
               <li><strong>Unit 1:</strong> Modeling Uncertainty in a Changing Climate</li>
               <li><strong>Unit 4:</strong> Decoding the Mystery of Greenhouse Molecules</li>
@@ -885,7 +757,7 @@
               <li><strong>Exam 1, Exam 2, Exam 3:</strong> Your posted exam columns (which include any exam bonus points, excluding survey bonuses). Maximum score is 100%.</li>
               <li><strong>Raw Exam Average:</strong> Listed as Raw Exam Average in your Blackboard grades.</li>
               <li><strong>Module 1–21 Completion Avg:</strong> Final module completion grade for the semester, listed as Module Completion Average in your Blackboard grades.</li>
-              <li><strong>Unit 1–7 Checkpoint Avg:</strong> Listed as Unit Checkpoint Average in your Blackboard Grades.</li>
+              <li><strong>Unit 1–8 Checkpoint Avg:</strong> Final unit checkpoint grade for the semester, listed as Unit Checkpoint Average in your Blackboard Grades.</li>
               <li><strong>Unit 1–8 Completion Avg:</strong> Final unit completion grade for the semester, listed as Unit Completion in your Blackboard Grades.</li>
               <li><strong>Discussion:</strong> The most up-to-date grade is in your Discussion Blackboard gradebook.</li>
             </ul>
@@ -958,7 +830,7 @@
             <p><strong>Course Weighting:</strong></p>
             <ul>
               <li><strong>Module Completion (10%):</strong> Modules 1–21 final semester average = 10.00%.</li>
-              <li><strong>Unit Checkpoints (5%):</strong> Units 1–7 = 4.38% (7/8), Unit 8 = 0.63% (1/8).</li>
+              <li><strong>Unit Checkpoints (5%):</strong> Units 1–8 final semester average = 5.00%.</li>
               <li><strong>Unit Completion (5%):</strong> Units 1–8 final semester average = 5.00%.</li>
               <li><strong>Discussion (20%):</strong> Direct 20% category weight.</li>
               <li><strong>Regular Exams (45%):</strong> Automatically ranked from highest to lowest: highest = 20%, middle = 15%, lowest = 10%.</li>
@@ -975,7 +847,7 @@
             <strong>Full grading policies: <a href="https://docs.google.com/document/d/162K0v-NiEqfSOtzQ87eVE_OTDTvDXu7xG074u4hwwp0/edit?usp=sharing" target="_blank" rel="noopener noreferrer">CHEM 101 syllabus</a></strong>
           </p>
           <p style="margin: 0;">
-            This calculator provides an unofficial projection based on your entries and any estimated scores. Official grades are determined by the course’s published grading policies.
+            This calculator provides an unofficial projection based on your entries. Official grades are determined by the course’s published grading policies.
           </p>
         </div>
       </section>
@@ -984,11 +856,11 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "chem101_calc_v17_student";
+  const STORAGE_KEY = "chem101_calc_v18_student";
 
   const REQUIRED_FIELDS = [
     { id: "mod1_21", label: "Module 1–21 Completion Avg", min: 0, max: 100 },
-    { id: "cp1_7", label: "Unit 1–7 Checkpoint Avg", min: 0, max: 100 },
+    { id: "cp1_8", label: "Unit 1–8 Checkpoint Avg", min: 0, max: 100 },
     { id: "uc1_8", label: "Unit 1–8 Completion Avg", min: 0, max: 100 },
     { id: "discussion", label: "Discussion", min: 0, max: 100 },
     { id: "exam1", label: "Exam 1", min: 0, max: 100 },
@@ -997,20 +869,15 @@
     { id: "rawExamAvg", label: "Raw Exam Average", min: 0, max: 100 }
   ];
 
-  const UPCOMING_FIELDS = [
-    { id: "cp8", sourceId: "cp1_7", sourceName: "Unit 1–7 Checkpoint Avg", min: 0, max: 100 }
-  ];
-
   const EXAMPLE_STATE = {
     mod1_21: "95.00",
-    cp1_7: "79.85",
+    cp1_8: "82.37",
     uc1_8: "90.00",
     discussion: "77.15",
     exam1: "83.00",
     exam2: "74.00",
     exam3: "86.00",
     rawExamAvg: "78.67",
-    cp8: "",
     b_u1: true,
     b_u4: true,
     b_u6: false,
@@ -1028,14 +895,13 @@
   function createBlankState() {
     return {
       mod1_21: "",
-      cp1_7: "",
+      cp1_8: "",
       uc1_8: "",
       discussion: "",
       exam1: "",
       exam2: "",
       exam3: "",
       rawExamAvg: "",
-      cp8: "",
       b_u1: false,
       b_u4: false,
       b_u6: false,
@@ -1091,38 +957,8 @@
     const el = document.getElementById(id);
     if (!el) return;
 
-    const upcomingMeta = UPCOMING_FIELDS.find((u) => u.id === id);
-    if (upcomingMeta) {
-      const rawVal = el.value.trim();
-      const sourceRes = parseNumericField(activeState[upcomingMeta.sourceId], 0, 100);
-      if (rawVal === "") {
-        activeState[id] = "";
-      } else if (
-        sourceRes.status === "valid" &&
-        Number.isFinite(Number(rawVal)) &&
-        Math.abs(Number(rawVal) - sourceRes.value) < 1e-9
-      ) {
-        activeState[id] = "";
-      } else {
-        activeState[id] = el.value;
-      }
-    } else {
-      activeState[id] = el.type === "checkbox" ? el.checked : el.value;
-    }
+    activeState[id] = el.type === "checkbox" ? el.checked : el.value;
 
-    if (!isExampleMode) {
-      saveStudentState();
-    }
-    recalculate(activeState);
-  }
-
-  function restoreEstimate(upcomingId) {
-    const activeState = isExampleMode ? EXAMPLE_STATE : studentState;
-    activeState[upcomingId] = "";
-    const el = document.getElementById(upcomingId);
-    if (el) {
-      el.focus();
-    }
     if (!isExampleMode) {
       saveStudentState();
     }
@@ -1241,58 +1077,7 @@
       if (res.status === "empty") hasRequiredMissing = true;
     });
 
-    // 2. Validate and resolve inline upcoming coursework estimate (Unit 8 Checkpoint)
-    let estimatedCount = 0;
-    let hasUpcomingInvalid = false;
-
-    UPCOMING_FIELDS.forEach((u) => {
-      const res = parseNumericField(state[u.id], u.min, u.max);
-      setFieldError(u.id, res.error);
-      const inputEl = document.getElementById(u.id);
-      const statusEl = document.getElementById(`status-${u.id}`);
-      const restoreBtn = document.getElementById(`restore-${u.id}`);
-      const sourceRes = parsed[u.sourceId];
-
-      if (res.status === "invalid") {
-        hasUpcomingInvalid = true;
-        inputEl.classList.remove("is-estimated");
-        statusEl.className = "status-pill wait";
-        statusEl.textContent = "Invalid override value";
-        restoreBtn.style.display = "inline-block";
-        parsed[u.id] = { status: "invalid", value: null };
-      } else if (res.status === "valid") {
-        inputEl.classList.remove("is-estimated");
-        statusEl.className = "status-pill ovr";
-        statusEl.textContent = `Entered override (${res.value.toFixed(2)}%)`;
-        restoreBtn.style.display = "inline-block";
-        parsed[u.id] = { status: "override", value: res.value };
-      } else {
-        restoreBtn.style.display = "none";
-        if (sourceRes.status === "valid") {
-          estimatedCount++;
-          const autoStr = sourceRes.value.toFixed(2);
-          inputEl.classList.add("is-estimated");
-          if (document.activeElement !== inputEl) {
-            inputEl.value = autoStr;
-          }
-          inputEl.placeholder = autoStr;
-          statusEl.className = "status-pill est";
-          statusEl.textContent = `Auto-filled from ${u.sourceName} (${autoStr}%)`;
-          parsed[u.id] = { status: "estimated", value: sourceRes.value };
-        } else {
-          inputEl.classList.add("is-estimated");
-          if (document.activeElement !== inputEl) {
-            inputEl.value = "";
-          }
-          inputEl.placeholder = "Auto";
-          statusEl.className = "status-pill wait";
-          statusEl.textContent = `Waiting for ${u.sourceName}`;
-          parsed[u.id] = { status: "waiting", value: null };
-        }
-      }
-    });
-
-    // 3. Validate hypothetical final exam score
+    // 2. Validate hypothetical final exam score
     const hypRes = parseNumericField(state.hypFinal, 0, 100);
     setFieldError("hypFinal", hypRes.error);
 
@@ -1301,7 +1086,7 @@
     const scenarioEl = document.getElementById("scenarioOutput");
     const breakdownEl = document.getElementById("liveBreakdownContainer");
 
-    if (hasRequiredInvalid || hasUpcomingInvalid) {
+    if (hasRequiredInvalid) {
       withoutFinalEl.innerHTML = `<p class="empty-prompt">Fix the highlighted input error(s) to view your projection.</p>`;
       goalEl.textContent = "Fix highlighted input errors to calculate your target final exam score.";
       scenarioEl.textContent = "Fix highlighted input errors to compare final exam scenarios.";
@@ -1320,23 +1105,18 @@
     }
 
     const m1_21 = parsed.mod1_21.value;
-
-    const cp1_7 = parsed.cp1_7.value;
-    const cp8 = parsed.cp8.value;
-
+    const cp1_8 = parsed.cp1_8.value;
     const uc1_8 = parsed.uc1_8.value;
-
     const disc = parsed.discussion.value;
 
     // Weights:
     // Module Completion (10%): 1-21 final semester average = 0.10
-    // Unit Checkpoints (5%): 1-7 = 7/8 of 5% (0.04375), 8 = 1/8 of 5% (0.00625)
+    // Unit Checkpoints (5%): 1-8 final semester average = 0.05
     // Unit Completion (5%): 1-8 final semester average = 0.05
     // Discussion (20%): 0.20
     const cwWeighted =
       m1_21 * 0.10 +
-      cp1_7 * 0.04375 +
-      cp8 * 0.00625 +
+      cp1_8 * 0.05 +
       uc1_8 * 0.05 +
       disc * 0.20;
 
@@ -1379,22 +1159,18 @@
         floorHtml = `
           <div class="floor-callout">
             <strong class="floor-title">Minimum final exam score to avoid dropping a letter grade: 0.0%</strong>
-            Assuming the coursework scores shown, your projected grade stays at <strong>${withoutFinalLetter} (${currentFloor.toFixed(1)}%+)</strong> even with a 0% on the cumulative final exam.
+            Your projected grade stays at <strong>${withoutFinalLetter} (${currentFloor.toFixed(1)}%+)</strong> even with a 0% on the cumulative final exam.
           </div>
         `;
       } else {
         floorHtml = `
           <div class="floor-callout">
             <strong class="floor-title">Minimum final exam score to avoid dropping a letter grade: ${minKeepFinal.toFixed(1)}%</strong>
-            If you take the cumulative final exam and it replaces your Raw Exam Average, scoring below <strong>${minKeepFinal.toFixed(1)}%</strong> would drop your projected letter grade below <strong>${withoutFinalLetter} (${currentFloor.toFixed(1)}%)</strong>, assuming the coursework scores shown.
+            If you take the cumulative final exam and it replaces your Raw Exam Average, scoring below <strong>${minKeepFinal.toFixed(1)}%</strong> would drop your projected letter grade below <strong>${withoutFinalLetter} (${currentFloor.toFixed(1)}%)</strong>.
           </div>
         `;
       }
     }
-
-    const assumptionsText = estimatedCount === 1
-      ? "Includes an automatic estimate for Unit 8 Checkpoint."
-      : "Uses your entered score for Unit 8 Checkpoint (no automatic estimates).";
 
     withoutFinalEl.innerHTML = `
       <div class="grade-readout">
@@ -1402,7 +1178,6 @@
         <span class="grade-letter-badge">Letter Grade: ${withoutFinalLetter}</span>
       </div>
       ${floorHtml}
-      <div class="assumptions-notice">${assumptionsText}</div>
     `;
 
     const targetVal = state.targetGoal;
@@ -1417,25 +1192,25 @@
       if (displayWithoutFinal >= targetNum) {
         goalEl.innerHTML = `
           <span class="goal-highlight ok">No final exam needed to reach ${targetLetter} (${targetNum.toFixed(1)}%+)</span>
-          Your projected grade without the final (${displayWithoutFinal.toFixed(1)}%) meets your selected goal, assuming the coursework scores shown.
+          Your projected grade without the final (${displayWithoutFinal.toFixed(1)}%) already meets your selected goal.
         `;
       } else if (roundedRequired <= 0) {
         goalEl.innerHTML = `
           <span class="goal-highlight ok">0.0% needed on the final</span>
-          Your projected grade reaches ${targetLetter} (${targetNum.toFixed(1)}%+) even with a 0% final exam, assuming the coursework scores shown.
+          Your projected grade reaches ${targetLetter} (${targetNum.toFixed(1)}%+) even with a 0% final exam.
         `;
       } else if (roundedRequired > 100) {
         const maxWith100Final = roundToOneDecimal(baseWithoutFinalComponent + 15);
         const maxLetter = toLetterGrade(maxWith100Final);
         goalEl.innerHTML = `
-          <span class="goal-highlight warn">${targetLetter === "A" ? "An A" : `A ${targetLetter}`} is not reachable through the final exam alone using these coursework estimates.</span>
-          Even a <strong>100%</strong> on the cumulative final exam yields a projected course grade of <strong>${maxWith100Final.toFixed(1)}% (${maxLetter})</strong>, assuming the coursework and bonus entries shown.
+          <span class="goal-highlight warn">${targetLetter === "A" ? "An A" : `A ${targetLetter}`} is not reachable through the final exam alone.</span>
+          Even a <strong>100%</strong> on the cumulative final exam yields a final course grade of <strong>${maxWith100Final.toFixed(1)}% (${maxLetter})</strong>.
         `;
       } else {
         const resultingPct = roundToOneDecimal(baseWithoutFinalComponent + roundedRequired * 0.15);
         goalEl.innerHTML = `
           <span class="goal-highlight">Minimum final score needed: ${roundedRequired.toFixed(1)}%</span>
-          Scoring <strong>${roundedRequired.toFixed(1)}%</strong> on the cumulative final exam produces <strong>${resultingPct.toFixed(1)}% (${targetLetter})</strong>, assuming the coursework scores shown.
+          Scoring <strong>${roundedRequired.toFixed(1)}%</strong> on the cumulative final exam produces <strong>${resultingPct.toFixed(1)}% (${targetLetter})</strong>.
         `;
       }
     }
