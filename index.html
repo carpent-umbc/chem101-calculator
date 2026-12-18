@@ -233,34 +233,14 @@
       margin-top: 12px;
     }
 
-    .radio-group {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin: 6px 0 10px 0;
+    .final-choice-box .field-row {
+      border-bottom: 1px solid #bfdbfe;
+      padding: 8px 0;
     }
 
-    .radio-option {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--primary-dark);
-      cursor: pointer;
-    }
-
-    .radio-option input[type="radio"] {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--primary);
-    }
-
-    .final-input-row {
-      display: grid;
-      grid-template-columns: 1fr 125px;
-      gap: 12px;
-      align-items: start;
+    .final-choice-box .field-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
     }
 
     .final-choice-box .field-label {
@@ -395,7 +375,7 @@
     }
 
     .result-block h3 {
-      margin: 0 0 8px 0;
+      margin: 0 0 10px 0;
       font-size: 1rem;
       color: #0f172a;
     }
@@ -432,14 +412,83 @@
       color: #ffffff;
     }
 
-    .component-note {
-      font-size: 0.84rem;
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .compare-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .compare-card.highlight {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .compare-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
       color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .compare-score {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+
+    .compare-letter {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 11px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .compare-card.highlight .compare-letter {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .component-note {
+      font-size: 0.86rem;
+      color: #1e293b;
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 8px 10px;
+      padding: 9px 11px;
       margin-top: 8px;
+    }
+
+    .component-note.gain {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .component-note.drop {
+      border-left: 4px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
     }
 
     .breakdown-box {
@@ -502,8 +551,7 @@
         padding: 14px;
       }
 
-      .field-row,
-      .final-input-row {
+      .field-row {
         grid-template-columns: 1fr;
         gap: 8px;
       }
@@ -524,7 +572,7 @@
   <header>
     <div>
       <h1>FA26 CHEM 101 — Final Grade Calculator</h1>
-      <p>Enter your final Blackboard grades to calculate your overall course percentage and letter grade.</p>
+      <p>Enter your final Blackboard grades to see your course grade—and compare opting out vs. taking the final exam.</p>
     </div>
     <div class="header-actions">
       <button type="button" class="btn-example" id="btnExample" onclick="toggleExampleMode()">View an example</button>
@@ -533,7 +581,7 @@
   </header>
 
   <div class="example-banner" id="exampleBanner" role="status">
-    <span><strong>Example mode active:</strong> Showing sample numbers so you can see how the calculator works. Your own saved entries are untouched.</span>
+    <span><strong>Example mode active:</strong> Showing sample numbers so you can see how the comparison works. Your own saved entries are untouched.</span>
     <button type="button" class="btn-secondary" onclick="exitExampleMode()">Exit example &amp; return to my entries</button>
   </div>
 
@@ -545,7 +593,7 @@
         <div class="card-header">
           <h2 id="sec-exams-heading">1. Exam Scores</h2>
         </div>
-        <p class="section-intro">Enter your regular exam scores and choose whether to use your Raw Exam Average or Cumulative Final Exam score for the remaining 15%.</p>
+        <p class="section-intro">Enter your regular exam scores and Raw Exam Average. If you took the final exam, enter it below to compare both outcomes.</p>
 
         <div class="field-row">
           <div>
@@ -574,27 +622,24 @@
           <input type="number" id="exam3" inputmode="decimal" step="0.01" placeholder="e.g., 86.0" aria-describedby="help-exam3 err-exam3" oninput="handleInputChange('exam3')" />
         </div>
 
-        <!-- 15% FINAL-EXAM COMPONENT CHOICE -->
+        <!-- 15% FINAL-EXAM COMPONENT COMPARISON -->
         <div class="final-choice-box">
-          <div class="field-label" style="margin-bottom:4px;">Final-Exam Component (15% of Course Grade)</div>
-          <div class="radio-group" role="radiogroup" aria-label="Select which score to use for the 15% final-exam component">
-            <label class="radio-option" for="mode_raw">
-              <input type="radio" id="mode_raw" name="finalComponentType" value="raw" onchange="handleInputChange('finalComponentType')" />
-              Raw Exam Average (No Final)
-            </label>
-            <label class="radio-option" for="mode_final">
-              <input type="radio" id="mode_final" name="finalComponentType" value="final" onchange="handleInputChange('finalComponentType')" />
-              Cumulative Final Exam Score
-            </label>
+          <div class="field-row">
+            <div>
+              <label class="field-label" for="rawExamAvg">Raw Exam Average <span style="font-weight:500;">(Required)</span></label>
+              <span class="field-help" id="help-rawExamAvg">Copy “Raw Exam Average” from Blackboard (excludes exam bonus points). Used for your opt-out grade.</span>
+              <div class="field-error" id="err-rawExamAvg" role="alert"></div>
+            </div>
+            <input type="number" id="rawExamAvg" inputmode="decimal" step="0.01" placeholder="e.g., 78.67" aria-describedby="help-rawExamAvg err-rawExamAvg" oninput="handleInputChange('rawExamAvg')" />
           </div>
 
-          <div class="final-input-row">
+          <div class="field-row">
             <div>
-              <label class="field-label" for="finalComponentScore" id="finalComponentLabel">Raw Exam Average</label>
-              <span class="field-help" id="help-finalComponentScore">Copy “Raw Exam Average” from Blackboard. It excludes exam bonus points.</span>
-              <div class="field-error" id="err-finalComponentScore" role="alert"></div>
+              <label class="field-label" for="finalExam">Cumulative Final Exam Score <span style="font-weight:500;">(Optional)</span></label>
+              <span class="field-help" id="help-finalExam">Leave blank if you opted out. Enter your posted score to compare taking the final vs. opting out.</span>
+              <div class="field-error" id="err-finalExam" role="alert"></div>
             </div>
-            <input type="number" id="finalComponentScore" inputmode="decimal" step="0.01" placeholder="e.g., 78.67" aria-describedby="help-finalComponentScore err-finalComponentScore" oninput="handleInputChange('finalComponentScore')" />
+            <input type="number" id="finalExam" inputmode="decimal" step="0.01" placeholder="Optional" aria-describedby="help-finalExam err-finalExam" oninput="handleInputChange('finalExam')" />
           </div>
         </div>
 
@@ -722,8 +767,8 @@
           <div class="details-body">
             <ul>
               <li><strong>Exam 1, Exam 2, Exam 3:</strong> Your posted exam columns (which include any exam bonus points, excluding survey bonuses). Maximum score is 100%.</li>
-              <li><strong>Raw Exam Average:</strong> Listed as Raw Exam Average in your Blackboard grades (use if you did not take the final).</li>
-              <li><strong>Cumulative Final Exam:</strong> Listed under your Final Exam grade column in Blackboard (use if you took the final).</li>
+              <li><strong>Raw Exam Average:</strong> Listed as Raw Exam Average in your Blackboard grades.</li>
+              <li><strong>Cumulative Final Exam:</strong> Listed under your Final Exam grade column in Blackboard (if you took it).</li>
               <li><strong>Module 1–21 Completion Avg:</strong> Final module completion grade for the semester, listed as Module Completion Average in your Blackboard grades.</li>
               <li><strong>Unit 1–8 Checkpoint Avg:</strong> Final unit checkpoint grade for the semester, listed as Unit Checkpoint Average in your Blackboard Grades.</li>
               <li><strong>Unit 1–8 Completion Avg:</strong> Final unit completion grade for the semester, listed as Unit Completion in your Blackboard Grades.</li>
@@ -734,7 +779,7 @@
       </section>
     </div>
 
-    <!-- RIGHT COLUMN: FINAL GRADE OUTPUT -->
+    <!-- RIGHT COLUMN: FINAL GRADE & COMPARISON OUTPUT -->
     <div class="sticky-col">
       <section class="card" aria-labelledby="results-heading">
         <div class="card-header">
@@ -744,7 +789,7 @@
         <div class="sr-only" id="liveAnnouncement" aria-live="polite"></div>
 
         <div class="result-block">
-          <h3>Calculated Final Grade</h3>
+          <h3 id="resultCardTitle">Calculated Final Grade</h3>
           <div id="finalGradeOutput">
             <p class="empty-prompt">Enter your Blackboard grades to see your final course grade.</p>
           </div>
@@ -774,7 +819,7 @@
               <li><strong>Unit Completion (5%):</strong> Units 1–8 final semester average = 5.00%.</li>
               <li><strong>Discussion (20%):</strong> Direct 20% category weight.</li>
               <li><strong>Regular Exams (45%):</strong> Automatically ranked from highest to lowest: highest = 20%, middle = 15%, lowest = 10%.</li>
-              <li><strong>Final-Exam Component (15%):</strong> Uses either your official <em>Raw Exam Average</em> or your <em>Cumulative Final Exam</em> score.</li>
+              <li><strong>Final-Exam Component (15%):</strong> Uses either your official <em>Raw Exam Average</em> (opt-out) or your <em>Cumulative Final Exam</em> score.</li>
               <li><strong>Bonuses:</strong> Added directly to the overall course percentage (+0.05% per Exploration, +0.50% per Survey).</li>
             </ul>
           </div>
@@ -795,7 +840,7 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "chem101_final_calc_v1";
+  const STORAGE_KEY = "chem101_final_calc_v2";
 
   const REQUIRED_FIELDS = [
     { id: "mod1_21", label: "Module 1–21 Completion Avg", min: 0, max: 100 },
@@ -805,7 +850,7 @@
     { id: "exam1", label: "Exam 1", min: 0, max: 100 },
     { id: "exam2", label: "Exam 2", min: 0, max: 100 },
     { id: "exam3", label: "Exam 3", min: 0, max: 100 },
-    { id: "finalComponentScore", label: "Final-Exam Component", min: 0, max: 100 }
+    { id: "rawExamAvg", label: "Raw Exam Average", min: 0, max: 100 }
   ];
 
   const EXAMPLE_STATE = {
@@ -816,8 +861,8 @@
     exam1: "83.00",
     exam2: "74.00",
     exam3: "86.00",
-    finalComponentType: "raw",
-    finalComponentScore: "78.67",
+    rawExamAvg: "78.67",
+    finalExam: "90.00",
     b_u1: true,
     b_u4: true,
     b_u6: false,
@@ -839,8 +884,8 @@
       exam1: "",
       exam2: "",
       exam3: "",
-      finalComponentType: "raw",
-      finalComponentScore: "",
+      rawExamAvg: "",
+      finalExam: "",
       b_u1: false,
       b_u4: false,
       b_u6: false,
@@ -877,32 +922,8 @@
     }
   }
 
-  function syncFinalComponentUI(type) {
-    const isRaw = type !== "final";
-    document.getElementById("mode_raw").checked = isRaw;
-    document.getElementById("mode_final").checked = !isRaw;
-
-    const labelEl = document.getElementById("finalComponentLabel");
-    const helpEl = document.getElementById("help-finalComponentScore");
-    const inputEl = document.getElementById("finalComponentScore");
-
-    if (isRaw) {
-      labelEl.textContent = "Raw Exam Average";
-      helpEl.textContent = "Copy “Raw Exam Average” from Blackboard. It excludes exam bonus points.";
-      inputEl.placeholder = "e.g., 78.67";
-    } else {
-      labelEl.textContent = "Cumulative Final Exam Score";
-      helpEl.textContent = "Enter your posted Cumulative Final Exam score from Blackboard (0–100).";
-      inputEl.placeholder = "e.g., 85.00";
-    }
-  }
-
   function applyStateToDOM(state) {
     Object.keys(state).forEach((id) => {
-      if (id === "finalComponentType") {
-        syncFinalComponentUI(state[id]);
-        return;
-      }
       const el = document.getElementById(id);
       if (!el) return;
       if (el.type === "checkbox") {
@@ -915,15 +936,9 @@
 
   function handleInputChange(id) {
     const activeState = isExampleMode ? EXAMPLE_STATE : studentState;
-    if (id === "finalComponentType") {
-      const selected = document.querySelector('input[name="finalComponentType"]:checked');
-      activeState.finalComponentType = selected ? selected.value : "raw";
-      syncFinalComponentUI(activeState.finalComponentType);
-    } else {
-      const el = document.getElementById(id);
-      if (!el) return;
-      activeState[id] = el.type === "checkbox" ? el.checked : el.value;
-    }
+    const el = document.getElementById(id);
+    if (!el) return;
+    activeState[id] = el.type === "checkbox" ? el.checked : el.value;
 
     if (!isExampleMode) {
       saveStudentState();
@@ -1030,11 +1045,16 @@
       if (res.status === "empty") hasRequiredMissing = true;
     });
 
+    const finalRes = parseNumericField(state.finalExam, 0, 100);
+    setFieldError("finalExam", finalRes.error);
+
+    const titleEl = document.getElementById("resultCardTitle");
     const outEl = document.getElementById("finalGradeOutput");
     const breakdownBox = document.getElementById("breakdownBox");
     const breakdownEl = document.getElementById("liveBreakdownContainer");
 
-    if (hasRequiredInvalid) {
+    if (hasRequiredInvalid || finalRes.status === "invalid") {
+      titleEl.textContent = "Calculated Final Grade";
       outEl.innerHTML = `<p class="empty-prompt">Fix the highlighted input error(s) to see your final course grade.</p>`;
       breakdownBox.style.display = "none";
       breakdownEl.innerHTML = "";
@@ -1043,6 +1063,7 @@
     }
 
     if (hasRequiredMissing) {
+      titleEl.textContent = "Calculated Final Grade";
       outEl.innerHTML = `<p class="empty-prompt">Enter your Blackboard grades to see your final course grade.</p>`;
       breakdownBox.style.display = "none";
       breakdownEl.innerHTML = "";
@@ -1072,44 +1093,106 @@
       rankedExams[1].score * 0.15 +
       rankedExams[2].score * 0.10;
 
-    const finalCompScore = parsed.finalComponentScore.value;
-    const finalCompLabel = state.finalComponentType === "final"
-      ? "Cumulative Final Exam"
-      : "Raw Exam Average";
+    const rawExamAvg = parsed.rawExamAvg.value;
 
     const expCount = ["b_u1", "b_u4", "b_u6", "b_u8"].filter((id) => Boolean(state[id])).length;
     const surveyPts = (state.b_pre ? 0.50 : 0) + (state.b_post ? 0.50 : 0);
     const totalBonus = expCount * 0.05 + surveyPts;
 
-    const finalPctRaw = cwWeighted + rankedExamPts + finalCompScore * 0.15 + totalBonus;
-    const displayFinal = roundToOneDecimal(finalPctRaw);
-    const letter = toLetterGrade(displayFinal);
+    const baseWithoutFinalComponent = cwWeighted + rankedExamPts + totalBonus;
 
-    outEl.innerHTML = `
-      <div class="grade-readout">
-        <span class="grade-pct">${displayFinal.toFixed(1)}%</span>
-        <span class="grade-letter-badge">Letter Grade: ${letter}</span>
-      </div>
-      <div class="component-note">
-        Calculated using your <strong>${finalCompLabel} (${finalCompScore.toFixed(2)}%)</strong> for the 15% final-exam component.
-      </div>
-    `;
+    // Opt-out calculation (using Raw Exam Average)
+    const optOutPctRaw = baseWithoutFinalComponent + rawExamAvg * 0.15;
+    const displayOptOut = roundToOneDecimal(optOutPctRaw);
+    const optOutLetter = toLetterGrade(displayOptOut);
 
-    breakdownBox.style.display = "block";
-    breakdownEl.innerHTML = `
-      <div class="breakdown-row"><span>Module 1–21 Completion (10%):</span><strong>${(m1_21 * 0.10).toFixed(2)}%</strong></div>
-      <div class="breakdown-row"><span>Unit 1–8 Checkpoints (5%):</span><strong>${(cp1_8 * 0.05).toFixed(2)}%</strong></div>
-      <div class="breakdown-row"><span>Unit 1–8 Completion (5%):</span><strong>${(uc1_8 * 0.05).toFixed(2)}%</strong></div>
-      <div class="breakdown-row"><span>Discussion (20%):</span><strong>${(disc * 0.20).toFixed(2)}%</strong></div>
-      <div class="breakdown-row"><span>Highest exam (${rankedExams[0].name}, 20%):</span><strong>${(rankedExams[0].score * 0.20).toFixed(2)}%</strong></div>
-      <div class="breakdown-row"><span>Middle exam (${rankedExams[1].name}, 15%):</span><strong>${(rankedExams[1].score * 0.15).toFixed(2)}%</strong></div>
-      <div class="breakdown-row"><span>Lowest exam (${rankedExams[2].name}, 10%):</span><strong>${(rankedExams[2].score * 0.10).toFixed(2)}%</strong></div>
-      <div class="breakdown-row"><span>${finalCompLabel} (15%):</span><strong>${(finalCompScore * 0.15).toFixed(2)}%</strong></div>
-      <div class="breakdown-row"><span>Earned bonuses added:</span><strong>+${totalBonus.toFixed(2)}%</strong></div>
-      <div class="breakdown-row" style="border-top:1px solid #cbd5e1; margin-top:4px; padding-top:6px; font-weight:700;"><span>Total (rounded to tenths):</span><strong>${displayFinal.toFixed(1)}% (${letter})</strong></div>
-    `;
+    if (finalRes.status === "empty") {
+      // Only opt-out grade
+      titleEl.textContent = "Final Grade (Opted Out — Raw Exam Avg)";
+      outEl.innerHTML = `
+        <div class="grade-readout">
+          <span class="grade-pct">${displayOptOut.toFixed(1)}%</span>
+          <span class="grade-letter-badge">Letter Grade: ${optOutLetter}</span>
+        </div>
+        <div class="component-note">
+          Calculated using your <strong>Raw Exam Average (${rawExamAvg.toFixed(2)}%)</strong> for the 15% final-exam component. Enter a Cumulative Final Exam score to compare both outcomes.
+        </div>
+      `;
 
-    announceOnce(`Final course grade: ${displayFinal.toFixed(1)} percent, letter grade ${letter}.`);
+      breakdownBox.style.display = "block";
+      breakdownEl.innerHTML = `
+        <div class="breakdown-row"><span>Module 1–21 Completion (10%):</span><strong>${(m1_21 * 0.10).toFixed(2)}%</strong></div>
+        <div class="breakdown-row"><span>Unit 1–8 Checkpoints (5%):</span><strong>${(cp1_8 * 0.05).toFixed(2)}%</strong></div>
+        <div class="breakdown-row"><span>Unit 1–8 Completion (5%):</span><strong>${(uc1_8 * 0.05).toFixed(2)}%</strong></div>
+        <div class="breakdown-row"><span>Discussion (20%):</span><strong>${(disc * 0.20).toFixed(2)}%</strong></div>
+        <div class="breakdown-row"><span>Highest exam (${rankedExams[0].name}, 20%):</span><strong>${(rankedExams[0].score * 0.20).toFixed(2)}%</strong></div>
+        <div class="breakdown-row"><span>Middle exam (${rankedExams[1].name}, 15%):</span><strong>${(rankedExams[1].score * 0.15).toFixed(2)}%</strong></div>
+        <div class="breakdown-row"><span>Lowest exam (${rankedExams[2].name}, 10%):</span><strong>${(rankedExams[2].score * 0.10).toFixed(2)}%</strong></div>
+        <div class="breakdown-row"><span>Raw Exam Average (15%):</span><strong>${(rawExamAvg * 0.15).toFixed(2)}%</strong></div>
+        <div class="breakdown-row"><span>Earned bonuses added:</span><strong>+${totalBonus.toFixed(2)}%</strong></div>
+        <div class="breakdown-row" style="border-top:1px solid #cbd5e1; margin-top:4px; padding-top:6px; font-weight:700;"><span>Total (rounded to tenths):</span><strong>${displayOptOut.toFixed(1)}% (${optOutLetter})</strong></div>
+      `;
+      announceOnce(`Final course grade opting out: ${displayOptOut.toFixed(1)} percent, letter grade ${optOutLetter}.`);
+    } else {
+      // Side-by-side comparison: Opt-out vs. With Final Exam
+      const finalScore = finalRes.value;
+      const withFinalPctRaw = baseWithoutFinalComponent + finalScore * 0.15;
+      const displayWithFinal = roundToOneDecimal(withFinalPctRaw);
+      const withFinalLetter = toLetterGrade(displayWithFinal);
+      const diff = roundToOneDecimal(displayWithFinal - displayOptOut);
+      const diffSign = diff > 0 ? "+" : "";
+
+      let summaryClass = "";
+      let summaryText = "";
+      if (Math.abs(diff) < 0.05) {
+        summaryText = `Taking the final exam (<strong>${finalScore.toFixed(2)}%</strong>) produced the exact same rounded course percentage (<strong>${displayWithFinal.toFixed(1)}% ${withFinalLetter}</strong>) as opting out.`;
+      } else if (diff > 0) {
+        summaryClass = "gain";
+        const letterMsg = withFinalLetter !== optOutLetter
+          ? `and raised your letter grade from <strong>${optOutLetter}</strong> to <strong>${withFinalLetter}</strong>.`
+          : `while your letter grade remained <strong>${withFinalLetter}</strong>.`;
+        summaryText = `Taking the final exam (<strong>${finalScore.toFixed(2)}%</strong>) increased your course percentage by <strong>${diffSign}${diff.toFixed(1)}%</strong> compared to opting out, ${letterMsg}`;
+      } else {
+        summaryClass = "drop";
+        const letterMsg = withFinalLetter !== optOutLetter
+          ? `and lowered your letter grade from <strong>${optOutLetter}</strong> to <strong>${withFinalLetter}</strong>.`
+          : `while your letter grade remained <strong>${withFinalLetter}</strong>.`;
+        summaryText = `Taking the final exam (<strong>${finalScore.toFixed(2)}%</strong>) lowered your course percentage by <strong>${diff.toFixed(1)}%</strong> compared to opting out, ${letterMsg}`;
+      }
+
+      titleEl.textContent = "Opt-Out vs. Final Exam Comparison";
+      outEl.innerHTML = `
+        <div class="compare-grid">
+          <div class="compare-card ${displayOptOut >= displayWithFinal ? "highlight" : ""}">
+            <div class="compare-label">If Opted Out<br>(Raw Exam Avg)</div>
+            <div class="compare-score">${displayOptOut.toFixed(1)}%</div>
+            <div class="compare-letter">${optOutLetter}</div>
+          </div>
+          <div class="compare-card ${displayWithFinal > displayOptOut ? "highlight" : ""}">
+            <div class="compare-label">With Final Exam<br>(${finalScore.toFixed(1)}%)</div>
+            <div class="compare-score">${displayWithFinal.toFixed(1)}%</div>
+            <div class="compare-letter">${withFinalLetter}</div>
+          </div>
+        </div>
+        <div class="component-note ${summaryClass}">${summaryText}</div>
+      `;
+
+      breakdownBox.style.display = "block";
+      breakdownEl.innerHTML = `
+        <div class="breakdown-row"><span>Module 1–21 Completion (10%):</span><strong>${(m1_21 * 0.10).toFixed(2)}%</strong></div>
+        <div class="breakdown-row"><span>Unit 1–8 Checkpoints (5%):</span><strong>${(cp1_8 * 0.05).toFixed(2)}%</strong></div>
+        <div class="breakdown-row"><span>Unit 1–8 Completion (5%):</span><strong>${(uc1_8 * 0.05).toFixed(2)}%</strong></div>
+        <div class="breakdown-row"><span>Discussion (20%):</span><strong>${(disc * 0.20).toFixed(2)}%</strong></div>
+        <div class="breakdown-row"><span>Highest exam (${rankedExams[0].name}, 20%):</span><strong>${(rankedExams[0].score * 0.20).toFixed(2)}%</strong></div>
+        <div class="breakdown-row"><span>Middle exam (${rankedExams[1].name}, 15%):</span><strong>${(rankedExams[1].score * 0.15).toFixed(2)}%</strong></div>
+        <div class="breakdown-row"><span>Lowest exam (${rankedExams[2].name}, 10%):</span><strong>${(rankedExams[2].score * 0.10).toFixed(2)}%</strong></div>
+        <div class="breakdown-row"><span>Earned bonuses added:</span><strong>+${totalBonus.toFixed(2)}%</strong></div>
+        <div class="breakdown-row"><span>Opt-Out — Raw Exam Avg (15%):</span><strong>${(rawExamAvg * 0.15).toFixed(2)}%</strong></div>
+        <div class="breakdown-row"><span>With Final — Final Exam (15%):</span><strong>${(finalScore * 0.15).toFixed(2)}%</strong></div>
+        <div class="breakdown-row" style="border-top:1px solid #cbd5e1; margin-top:4px; padding-top:6px; font-weight:700;"><span>Opt-Out Total / With-Final Total:</span><strong>${displayOptOut.toFixed(1)}% (${optOutLetter}) / ${displayWithFinal.toFixed(1)}% (${withFinalLetter})</strong></div>
+      `;
+      announceOnce(`Opted out: ${displayOptOut.toFixed(1)} percent ${optOutLetter}. With final exam: ${displayWithFinal.toFixed(1)} percent ${withFinalLetter}.`);
+    }
   }
 
   loadStudentState();
